@@ -11,7 +11,10 @@ const { createHash } = require('node:crypto');
 const HOST = '127.0.0.1';
 const PORT = 4179;
 const MAX_BODY_BYTES = 100 * 1024;
+const MAX_IMPORT_BODY_BYTES = 10 * 1024 * 1024;
+const MAX_IMPORT_CASES = 1000;
 const INDEX_PATH = path.join(__dirname, 'index.html');
+const IMPORT_PATH = path.resolve(__dirname, '..', 'importar-salesforce', 'index.html');
 const DATA_DIRECTORY = path.resolve(__dirname, '..', '..', 'resources', 'data');
 
 // Lista permitida: os valores recebidos nunca são usados como caminho arbitrário.
@@ -37,7 +40,7 @@ function sendJson(response, status, payload) {
  * Lê o corpo JSON da requisição respeitando o limite de tamanho.
  * @returns {Promise<Object>} Dados enviados pelo formulário.
  */
-function readJsonBody(request) {
+function readJsonBody(request, maxBytes = MAX_BODY_BYTES) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let totalBytes = 0;
@@ -45,7 +48,7 @@ function readJsonBody(request) {
 
     request.on('data', (chunk) => {
       totalBytes += chunk.length;
-      if (totalBytes > MAX_BODY_BYTES) {
+      if (totalBytes > maxBytes) {
         tooLarge = true;
         return;
       }
@@ -192,6 +195,52 @@ function saveCase(input) {
   };
 }
 
+/** Valida e adiciona todos os registros de uma importação sem gravar parcialmente. */
+function importCases(input) {
+  if (!Object.hasOwn(CATEGORY_FILES, input.categoria)) {
+    throw Object.assign(new Error('Selecione uma categoria válida.'), { status: 400 });
+  }
+  if (!Array.isArray(input.casos) || input.casos.length === 0 || input.casos.length > MAX_IMPORT_CASES) {
+    throw Object.assign(
+      new Error(`A importação deve conter entre 1 e ${MAX_IMPORT_CASES} casos.`),
+      { status: 400 }
+    );
+  }
+
+  const { fileName, filePath, data } = loadCategoryData(input.categoria);
+  const numeros = new Set(data.casos.map((item) => String(item.caso || '').trim()));
+  const registros = input.casos.map((item, index) => {
+    let result;
+    try {
+      result = createCase({ ...item, categoria: input.categoria }).registro;
+    } catch (error) {
+      throw Object.assign(
+        new Error(`Linha ${index + 2}: ${error.message}`),
+        { status: error.status || 400 }
+      );
+    }
+
+    if (numeros.has(result.caso)) {
+      throw Object.assign(
+        new Error(`Linha ${index + 2}: o caso ${result.caso} já existe ou está duplicado no CSV.`),
+        { status: 409 }
+      );
+    }
+    numeros.add(result.caso);
+    return result;
+  });
+
+  data.casos.push(...registros);
+  data.atualizadoEm = new Date().toLocaleDateString('pt-BR');
+  writeJsonAtomically(filePath, data);
+
+  return {
+    message: `${registros.length} casos importados em ${fileName}.`,
+    file: fileName,
+    count: registros.length
+  };
+}
+
 /** Lista casos com rótulos legíveis e uma impressão para exclusão segura. */
 function listCases(category) {
   const { data } = loadCategoryData(category);
@@ -244,6 +293,16 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+  if (request.method === 'GET' && requestUrl.pathname === '/importar-salesforce') {
+    response.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    response.end(fs.readFileSync(IMPORT_PATH));
+    return;
+  }
+
   if (request.method === 'GET' && requestUrl.pathname === '/api/casos') {
     try {
       sendJson(response, 200, { cases: listCases(requestUrl.searchParams.get('categoria')) });
@@ -277,6 +336,30 @@ const server = http.createServer(async (request, response) => {
     } catch (error) {
       const status = Number.isInteger(error.status) ? error.status : 500;
       console.error(`Falha ao processar caso: ${error.message}`);
+      sendJson(response, status, {
+        error: status === 500 ? 'Não foi possível gravar o arquivo JSON.' : error.message
+      });
+    }
+    return;
+  }
+
+  if (request.method === 'POST' && requestUrl.pathname === '/api/importacao') {
+    const expectedOrigin = `http://${HOST}:${PORT}`;
+    if (request.headers.origin && request.headers.origin !== expectedOrigin) {
+      sendJson(response, 403, { error: 'Origem da requisição não permitida.' });
+      return;
+    }
+    if (!String(request.headers['content-type'] || '').startsWith('application/json')) {
+      sendJson(response, 415, { error: 'A importação deve enviar dados JSON.' });
+      return;
+    }
+
+    try {
+      const input = await readJsonBody(request, MAX_IMPORT_BODY_BYTES);
+      sendJson(response, 201, importCases(input));
+    } catch (error) {
+      const status = Number.isInteger(error.status) ? error.status : 500;
+      console.error(`Falha ao importar casos: ${error.message}`);
       sendJson(response, status, {
         error: status === 500 ? 'Não foi possível gravar o arquivo JSON.' : error.message
       });

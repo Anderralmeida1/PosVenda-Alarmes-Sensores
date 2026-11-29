@@ -53,6 +53,22 @@ página estiver em uso. Ele escuta somente no próprio computador e grava as
 alterações nos arquivos em `resources/data/` da pasta aberta no VS Code. Confira
 as alterações no painel **Source Control** antes de fazer commit.
 
+### Importar casos do Salesforce
+
+1. Inicie a tarefa **Iniciar formulário de casos** e abra
+   `http://127.0.0.1:4179/importar-salesforce`.
+2. Selecione o JSON de destino e o CSV exportado do Salesforce.
+3. Analise a prévia; todas as linhas precisam estar válidas para habilitar a importação.
+   A importação não substitui registros existentes e é cancelada se um número de caso
+   já existir ou estiver repetido no CSV.
+
+O CSV deve conter as colunas `Número do Caso`, `Nome do Produto`, `Descrição`,
+`Produto Intelbras Segmento`, `Data/Abertura`, `Data limite`, `Prioridade` e
+`Resumo`. O assunto é formado pelo nome do produto e pela descrição; a linha de
+produto vem de `Produto Intelbras Segmento`, exceto quando o nome do produto
+contém `Guardian`. Datas aceitas: `DD/MM/AAAA` ou `AAAA-MM-DD`. Cada linha do
+campo `Resumo` vira um item do resumo no card.
+
 ## Cadastrar ou excluir pelo GitHub
 
 O repositório também possui formulários manuais do GitHub Actions:
