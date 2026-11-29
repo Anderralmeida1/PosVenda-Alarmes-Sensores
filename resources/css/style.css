@@ -173,6 +173,48 @@ body {
 .filtros-linha-produto[hidden] {
   display: none;
 }
+.filtro-casos-select {
+  min-height: 2.5rem;
+  max-width: 13rem;
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+  border: 1px solid #dce5df;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #495057;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.filtro-casos-select:focus-visible {
+  outline: 3px solid rgba(6, 203, 63, 0.3);
+  outline-offset: 2px;
+}
+.limpar-filtro-casos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid #dce5df;
+  border-radius: 50%;
+  background: #fff;
+  color: #6c757d;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.limpar-filtro-casos[hidden] {
+  display: none;
+}
+.limpar-filtro-casos:hover {
+  border-color: #dc3545;
+  background: #fff5f5;
+  color: #dc3545;
+}
+.limpar-filtro-casos:focus-visible {
+  outline: 3px solid rgba(6, 203, 63, 0.3);
+  outline-offset: 2px;
+}
 .filtro-linha-produto {
   min-height: 2.5rem;
   padding: 0.45rem 0.9rem;
@@ -201,14 +243,16 @@ body {
     top: 4rem;
     max-width: 100%;
   }
+  .filtro-casos-select {
+    max-width: 100%;
+  }
   .filtro-linha-produto {
     padding-right: 0.7rem;
     padding-left: 0.7rem;
   }
 }
 
-/* ------------------------------------------------------------ lista de versões
-   Todas as versões aparecem abertas, uma abaixo da outra. */
+/* ------------------------------------------------------------ lista de versões */
 .versao-item {
   border: 1px solid #e5e5e5;
   margin-bottom: 1rem;
@@ -225,10 +269,24 @@ body {
   background: #06cb3f;
 }
 .caso-titulo {
-  /* Separa a identificação do caso da criticidade, que fica à direita. */
+  padding: 0;
+}
+.caso-cabecalho {
+  /* Mantém a faixa inteira do cabeçalho como controle de expandir/recolher. */
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.caso-cabecalho:focus-visible {
+  outline: 3px solid #087b2d;
+  outline-offset: -3px;
 }
 .caso-identificacao {
   display: flex;
@@ -243,6 +301,13 @@ body {
 }
 .caso-titulo .version-badge {
   margin-left: auto;
+}
+.caso-indicador {
+  margin-left: 0.75rem;
+  transition: transform 0.2s ease;
+}
+.caso-cabecalho[aria-expanded="true"] .caso-indicador {
+  transform: rotate(180deg);
 }
 .caso-periodo {
   /* Apresenta abertura à esquerda e data limite à direita na mesma linha. */
@@ -259,6 +324,9 @@ body {
 }
 .versao-corpo {
   padding: 1rem 1.25rem;
+}
+.versao-corpo[hidden] {
+  display: none;
 }
 .versao-corpo h5 {
   font-weight: 700;

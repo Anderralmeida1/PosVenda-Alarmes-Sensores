@@ -21,6 +21,15 @@ serve apenas para visualizar o site principal.
    extensão **Live Server** e usar **Open with Live Server** no `index.html`.
 2. No navegador, escolha uma categoria para consultar os casos.
 
+Nos painéis de casos, os cartões começam recolhidos. Clique no cabeçalho de um
+cartão ou no caso correspondente na barra lateral para expandi-lo e consultar
+o resumo e as datas.
+
+Use o seletor **Ordenar** para listar os casos mais novos primeiro ou ordenar
+pelas datas limite mais próximas. Também é possível filtrar por criticidade;
+use o botão **X** ao lado do seletor para limpar a seleção e voltar à lista
+completa.
+
 O site precisa ser servido por HTTP para ler os arquivos JSON. Abrir `index.html`
 diretamente como `file://` pode impedir o carregamento dos dados. O site também
 usa recursos hospedados em CDNs; sem internet, fontes ou estilos externos podem

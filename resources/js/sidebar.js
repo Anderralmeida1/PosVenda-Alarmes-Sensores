@@ -28,6 +28,9 @@ $(function () {
     // Se o filtro ocultou o registro, adcasos.js restaura a lista antes de navegar.
     if (!$item.length) { return; }
 
+    $item.find('.caso-cabecalho').attr('aria-expanded', 'true');
+    $item.find('.versao-corpo').prop('hidden', false);
+
     $('#sidebarVersions a.sidebar-link').removeClass('active');
     $link.addClass('active');
 

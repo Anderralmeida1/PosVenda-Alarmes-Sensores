@@ -12,6 +12,8 @@
 var MODELOS_URL = 'resources/data/modelos.json';
 var LINHAS_PRODUTO = ['Alarmes', 'Sensores', 'Guardian'];
 var linhasProdutoSelecionadas = [];
+var ordenacaoCasos = 'novos';
+var criticidadeSelecionada = '';
 // Identificador validado recebido na URL.
 var MODELO = modeloDaUrl();
 // Caminho do JSON de dados do modelo selecionado.
@@ -55,6 +57,7 @@ function carregarChangelog() {
       renderDocumentosDoModelo();
       bindBusca();
       bindFiltrosLinhaProduto();
+      bindFiltroCasos();
     })
     .fail(function () {
       $('#changelogContent').html(
@@ -110,6 +113,14 @@ function filtrarPorLinhaProduto(versoes) {
   });
 }
 
+/** Retorna os casos que correspondem à criticidade selecionada. */
+function filtrarPorCriticidade(versoes) {
+  if (!criticidadeSelecionada) { return versoes; }
+  return versoes.filter(function (versao) {
+    return normalizar(versao.criticidade || '') === criticidadeSelecionada;
+  });
+}
+
 /** Retorna somente as linhas de produto reconhecidas no registro. */
 function linhasDeProdutoDoRegistro(versao) {
   var linhas = Array.isArray(versao.linhaProduto) ? versao.linhaProduto : [versao.linhaProduto];
@@ -148,7 +159,7 @@ function renderVersoes(versoes) {
   var $c = $('#changelogContent').empty();
 
   if (!versoes || !versoes.length) {
-    $c.html('<div class="alert alert-warning">Nenhum caso disponível.</div>');
+    $c.html('<div class="alert alert-warning">Nenhum caso encontrado com os filtros selecionados.</div>');
     return;
   }
 
@@ -164,15 +175,19 @@ function renderVersoes(versoes) {
     var html =
       '<article class="versao-item" id="versao-' + id + '">' +
         '<h2 class="versao-titulo caso-titulo">' +
-          '<span class="caso-identificacao">' +
-            '<span>CASO - ' + esc(v.caso || 'XXXXXXX') + '</span>' +
-            (v.assunto ? '<span class="caso-assunto">' + esc(v.assunto) + '</span>' : '') +
-          '</span>' +
-          '<span class="version-badge ' + classeCriticidade + '">' +
-            esc((v.criticidade || 'Criticidade').toUpperCase()) +
-          '</span>' +
+          '<button type="button" class="caso-cabecalho" aria-expanded="false" ' +
+                  'aria-controls="corpo-caso-' + id + '">' +
+            '<span class="caso-identificacao">' +
+              '<span>CASO - ' + esc(v.caso || 'XXXXXXX') + '</span>' +
+              (v.assunto ? '<span class="caso-assunto">' + esc(v.assunto) + '</span>' : '') +
+            '</span>' +
+            '<span class="version-badge ' + classeCriticidade + '">' +
+              esc((v.criticidade || 'Criticidade').toUpperCase()) +
+            '</span>' +
+            '<i class="fas fa-chevron-down caso-indicador" aria-hidden="true"></i>' +
+          '</button>' +
         '</h2>' +
-        '<div class="versao-corpo">' +
+        '<div class="versao-corpo" id="corpo-caso-' + id + '" hidden>' +
           (!produtoDefinido
             ? '<div class="alert alert-warning">O produto do registro não está definido.</div>'
             : '') +
@@ -188,6 +203,14 @@ function renderVersoes(versoes) {
     $c.append(html);
   });
 }
+
+// Permite expandir ou recolher o resumo pelo cabeçalho do card.
+$(document).on('click', '.caso-cabecalho', function () {
+  var $cabecalho = $(this);
+  var expandido = $cabecalho.attr('aria-expanded') !== 'true';
+  $cabecalho.attr('aria-expanded', expandido);
+  $('#' + $cabecalho.attr('aria-controls')).prop('hidden', !expandido);
+});
 
 /**
  * Informa se a data limite está a até 15 dias da data de atualização.
@@ -278,10 +301,43 @@ function bindFiltrosLinhaProduto() {
     });
 
     var registros = changelogData.casos || [];
-    renderSidebar(filtrarPorLinhaProduto(registros));
+    renderSidebar(filtrarPorCriticidade(filtrarPorLinhaProduto(registros)));
     var termoBusca = String($('#buscaInput').val() || '').toLowerCase().trim();
     filtrarVersoes(termoBusca);
   });
+}
+
+/** Conecta o seletor de ordenação e filtro por criticidade dos casos. */
+function bindFiltroCasos() {
+  if (!changelogData || !Array.isArray(changelogData.casos)) { return; }
+
+  $('#filtroCasos').on('change', function () {
+    var valor = $(this).val();
+    if (!valor) {
+      ordenacaoCasos = 'novos';
+      criticidadeSelecionada = '';
+    } else if (valor === 'novos' || valor === 'prazo') {
+      ordenacaoCasos = valor;
+      criticidadeSelecionada = '';
+    } else {
+      ordenacaoCasos = 'novos';
+      criticidadeSelecionada = normalizar(String(valor).replace('criticidade-', ''));
+    }
+    $('#limparFiltroCasos').prop('hidden', !valor);
+
+    var registros = filtrarPorCriticidade(
+      filtrarPorLinhaProduto(changelogData.casos || [])
+    );
+    renderSidebar(registros);
+    var termoBusca = String($('#buscaInput').val() || '').toLowerCase().trim();
+    filtrarVersoes(termoBusca);
+  });
+
+  $('#limparFiltroCasos').on('click', function () {
+    $('#filtroCasos').val('').trigger('change');
+  });
+
+  $('#filtrosLinhaProduto').prop('hidden', false);
 }
 
 /**
@@ -290,7 +346,7 @@ function bindFiltrosLinhaProduto() {
  */
 function filtrarVersoes(termo) {
   var versoes = (changelogData && (changelogData.casos || changelogData.versoes)) || [];
-  versoes = filtrarPorLinhaProduto(versoes);
+  versoes = filtrarPorCriticidade(filtrarPorLinhaProduto(versoes));
 
   if (!termo) {
     renderVersoes(versoes);
@@ -310,7 +366,7 @@ function filtrarVersoes(termo) {
     $('#changelogContent').html(
       termo
         ? '<div class="alert alert-warning">Nenhum resultado encontrado para: <b>' + esc(termo) + '</b></div>'
-        : '<div class="alert alert-warning">Nenhum caso encontrado para as linhas de produto selecionadas.</div>'
+        : '<div class="alert alert-warning">Nenhum caso encontrado com os filtros selecionados.</div>'
     );
     return;
   }
@@ -335,8 +391,23 @@ function parseData(str) {
 /** Retorna uma cópia dos registros ordenada do mais recente para o mais antigo. */
 function ordenarVersoes(versoes) {
   return versoes.slice().sort(function (a, b) {
+    if (ordenacaoCasos === 'prazo') {
+      var prazoA = timestampData(a.dataLimite);
+      var prazoB = timestampData(b.dataLimite);
+      if (prazoA === null && prazoB !== null) { return 1; }
+      if (prazoA !== null && prazoB === null) { return -1; }
+      if (prazoA !== null && prazoB !== null && prazoA !== prazoB) {
+        return prazoA - prazoB;
+      }
+    }
     return parseData(b.dataAbertura || b.data) - parseData(a.dataAbertura || a.data);
   });
+}
+
+/** Retorna o timestamp de uma data DD/MM/AAAA ou null quando ela for inválida. */
+function timestampData(str) {
+  var data = parseData(str);
+  return isNaN(data.getTime()) ? null : data.getTime();
 }
 
 /** Gera um fragmento seguro para usar como ID HTML ou âncora. */
