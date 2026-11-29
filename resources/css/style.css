@@ -368,13 +368,14 @@ body {
   color: #198754;
 }
 .versao-titulo .criticidade-media {
-  color: #d98200;
+  color: #d9d500;
+  -webkit-text-stroke: 0.35px #333;
 }
 .versao-titulo .criticidade-alta {
-  color: #f08080;
+  color: #da2a2a;
 }
 .versao-titulo .criticidade-muito-alta {
-  color: #dc3545;
+  color: #f1021a;
 }
 
 /* ------------------------------------------------------------------ mobile */
