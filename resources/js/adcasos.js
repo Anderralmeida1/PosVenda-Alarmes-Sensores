@@ -316,7 +316,12 @@ function bindFiltroCasos() {
     if (!valor) {
       ordenacaoCasos = 'novos';
       criticidadeSelecionada = '';
-    } else if (valor === 'novos' || valor === 'prazo') {
+    } else if (
+      valor === 'novos' ||
+      valor === 'prazo' ||
+      valor === 'abertura-crescente' ||
+      valor === 'abertura-decrescente'
+    ) {
       ordenacaoCasos = valor;
       criticidadeSelecionada = '';
     } else {
@@ -398,6 +403,17 @@ function ordenarVersoes(versoes) {
       if (prazoA !== null && prazoB === null) { return -1; }
       if (prazoA !== null && prazoB !== null && prazoA !== prazoB) {
         return prazoA - prazoB;
+      }
+    }
+    if (ordenacaoCasos === 'abertura-crescente' || ordenacaoCasos === 'abertura-decrescente') {
+      var aberturaA = timestampData(a.dataAbertura || a.data);
+      var aberturaB = timestampData(b.dataAbertura || b.data);
+      if (aberturaA === null && aberturaB !== null) { return 1; }
+      if (aberturaA !== null && aberturaB === null) { return -1; }
+      if (aberturaA !== null && aberturaB !== null && aberturaA !== aberturaB) {
+        return ordenacaoCasos === 'abertura-crescente'
+          ? aberturaA - aberturaB
+          : aberturaB - aberturaA;
       }
     }
     return parseData(b.dataAbertura || b.data) - parseData(a.dataAbertura || a.data);

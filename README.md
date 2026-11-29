@@ -25,10 +25,12 @@ Nos painéis de casos, os cartões começam recolhidos. Clique no cabeçalho de 
 cartão ou no caso correspondente na barra lateral para expandi-lo e consultar
 o resumo e as datas.
 
-Use o seletor **Ordenar** para listar os casos mais novos primeiro ou ordenar
-pelas datas limite mais próximas. Também é possível filtrar por criticidade;
-use o botão **X** ao lado do seletor para limpar a seleção e voltar à lista
-completa.
+Use o seletor **Ordenar** para listar os casos mais novos primeiro, ordenar
+pelas datas limite mais próximas ou ordenar a data de abertura em ordem
+crescente (mais antiga primeiro) ou decrescente (mais recente primeiro).
+Também é possível filtrar por criticidade; use o botão **X** ao lado do
+seletor para limpar a seleção e voltar à ordenação padrão, com os casos mais
+novos primeiro.
 
 O site precisa ser servido por HTTP para ler os arquivos JSON. Abrir `index.html`
 diretamente como `file://` pode impedir o carregamento dos dados. O site também

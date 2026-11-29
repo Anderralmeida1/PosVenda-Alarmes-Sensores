@@ -17,7 +17,7 @@
       "caso": "06901470",
       "assunto": "Guardian IOS + Alarmes - Não recebe notificação com bloqueio de envio de partição 0 ativo",
       "linhaProduto": "Guardian",
-      "criticidade": "Média",
+      "criticidade": "Alta",
       "dataAbertura": "10/09/2026",
       "dataLimite": "19/12/2026",
       "resumo": [
@@ -28,7 +28,7 @@
       "caso": "06914556",
       "assunto": "Guardian IOS + Alarmes - Não entrega evento de porta aberta para o Guardian com o sensor particionado",
       "linhaProduto": "Guardian",
-      "criticidade": "Média",
+      "criticidade": "Muito Alta",
       "dataAbertura": "14/09/2026",
       "dataLimite": "23/12/2026",
       "resumo": [
