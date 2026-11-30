@@ -78,7 +78,9 @@ Produto`, `Descrição`, `Data/Hora de abertura`, `Data Limite`, `Resumo` e
 produto também será `Guardian` quando o nome do produto contiver `Guardian`.
 Datas aceitas: `DD/MM/AAAA` ou `AAAA-MM-DD`, com ou sem horário; se houver
 horário, ele é ignorado e somente a data é salva. Cada linha do campo `Resumo`
-vira um item do resumo no card.
+vira um item do resumo no card. O assunto é limitado a 200 caracteres,
+incluindo espaços; se ultrapassar esse limite, o excedente é removido e a
+prévia informa quais linhas foram ajustadas.
 
 ## Cadastrar ou excluir pelo GitHub
 
@@ -152,7 +154,8 @@ uma lista `casos`. Os registros usam esta estrutura:
 }
 ```
 
-`assunto` é obrigatório e aparece abaixo do número do caso na faixa verde.
+`assunto` é obrigatório, aparece abaixo do número do caso na faixa verde e
+aceita até 200 caracteres, contando os espaços.
 `linhaProduto` aceita `Alarmes`, `Sensores` ou `Guardian`. Se estiver vazia ou
 ausente, o caso permanece visível com um aviso de produto não definido. No
 painel, os filtros são botões flutuantes: os selecionados ficam verdes e podem
