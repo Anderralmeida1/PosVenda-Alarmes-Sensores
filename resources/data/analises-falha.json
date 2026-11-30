@@ -1,17 +1,248 @@
 {
   "produto": "Análises Correção de Manual",
-  "atualizadoEm": "26/11/2026",
+  "atualizadoEm": "29/11/2026",
   "casos": [
     {
-      "caso": "12345678",
+      "caso": "06132211",
+      "assunto": "AMT REMOTO DESKTOP - Atualizar no manual a informação da configuração do AMT Remoto Desktop como cliente/servidor.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "28/01/2026",
+      "dataLimite": "08/05/2026",
+      "resumo": [
+        "-"
+      ]
+    },
+    {
+      "caso": "06440065",
+      "assunto": "AMT REMOTO DESKTOP - Informação incorreta no manual do produto.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "28/04/2026",
+      "dataLimite": "06/08/2026",
+      "resumo": [
+        "-"
+      ]
+    },
+    {
+      "caso": "06440326",
+      "assunto": "AMT REMOTO DESKTOP - Informação incorreta no manual do produto.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "28/04/2026",
+      "dataLimite": "06/08/2026",
+      "resumo": [
+        "-"
+      ]
+    },
+    {
+      "caso": "06857643",
+      "assunto": "Defense IA Lite - Alarmes - Falta informação de como configurar \"Bloqueio automático do Client\"",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "27/08/2026",
+      "dataLimite": "05/12/2026",
+      "resumo": [
+        "Os dados estão no feed"
+      ]
+    },
+    {
+      "caso": "06857004",
+      "assunto": "AMT 8000 - Manual não possui informação que conexão PoE  pode danificar equipamento",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "27/08/2026",
+      "dataLimite": "05/12/2026",
+      "resumo": [
+        "Os dados estão no feed"
+      ]
+    },
+    {
+      "caso": "06857207",
+      "assunto": "XSS 8000 - Correção na informação de bateria baixa da central pelo botão",
       "linhaProduto": "Alarmes",
       "criticidade": "Baixa",
-      "dataAbertura": "26/11/2026",
-      "dataLimite": "10/01/2027",
+      "dataAbertura": "27/08/2026",
+      "dataLimite": "23/02/2027",
       "resumo": [
-        "Defeito reclamado ou dúvida: descrever o problema apresentado.",
-        "Informar os impactos observados no produto ou processo.",
-        "Informar detalhes adicionais necessários para a análise."
+        "Os dados estão no feed"
+      ]
+    },
+    {
+      "caso": "06992378",
+      "assunto": "Defense IA Lite - Alarmes - Informação incorreta da quantidade de zonas AMT 2018 E /EG",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "07/10/2026",
+      "dataLimite": "15/01/2027",
+      "resumo": [
+        "Os dados estão no feed"
+      ]
+    },
+    {
+      "caso": "07029761",
+      "assunto": "AMT 2018 E SMART - AMT 2018 E Smart -  Não possui a descrição do evento\" Ativa e desativa na zona de porta aberta \"",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "20/10/2026",
+      "dataLimite": "28/01/2027",
+      "resumo": [
+        "Ao acessar as configurações de PGM pelos softwares, são apresentadas opções de eventos para acionamento da saída, porém no descritivo técnico não possui a descrição do evento\" Ativa e desativa na zona de porta aberta \""
+      ]
+    },
+    {
+      "caso": "07034483",
+      "assunto": "AMT 2018 EG - AMT 2018 EG - Inserir no manual que a sirene passa atuar de forma pulsativa quando a central está sem bateria.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "21/10/2026",
+      "dataLimite": "29/01/2027",
+      "resumo": [
+        "Identificamos que o manual da AMT 2018 E/EG não informa que, ao utilizar a central sem bateria, a saída de sirene é limitada a 400 mA e o toque é pulsativo."
+      ]
+    },
+    {
+      "caso": "07055248",
+      "assunto": "ANM 24 NET - ANM 24 NET - Informação duplicada sobre sensores com fio",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "27/10/2026",
+      "dataLimite": "04/02/2027",
+      "resumo": [
+        "Foram identificadas informações apresentadas de forma repetida no conteúdo do manual do produto - Páginas 9 e 10 sobre sensores com fio. Essa inconsistência pode comprometer a clareza e a organização do documento, dificultando a compreensão das orientações pelos usuários."
+      ]
+    },
+    {
+      "caso": "07063184",
+      "assunto": "AMT 8000 PRO - AMT 8000 PRO/LITE - No manual das centrais AMT 8000 Lite e AMT 8000 PRO , não há informações sobre a integração com câmeras.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "29/10/2026",
+      "dataLimite": "06/02/2027",
+      "resumo": [
+        "No manual das centrais AMT 8000 Lite e AMT 8000 PRO , não há informações sobre a integração com câmeras."
+      ]
+    },
+    {
+      "caso": "07063856",
+      "assunto": "AMT 9000 - AMT 9000 -  Guia de Compatibilidade – Centrais de Alarme, Câmeras e Gravadores não possui AMT 9000",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "29/10/2026",
+      "dataLimite": "06/02/2027",
+      "resumo": [
+        "O Guia de Compatibilidade disponível nas páginas dos produtos AMT 2018 E SMART, AMT 1000 SMART, AMT 8000 LITE e AMT 8000 PRO precisa de uma atualização.",
+        "Na página 4 do documento, falta incluir a central AMT 9000 na relação de modelos compatíveis."
+      ]
+    },
+    {
+      "caso": "07066367",
+      "assunto": "AMT 2018 E SMART - AMT 2018 E Smart - No manual das centrais AMT 2018 E SMART e AMT 1000 SMART, não há informações sobre a integração com câmeras.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "30/10/2026",
+      "dataLimite": "07/02/2027",
+      "resumo": [
+        "No manual das centrais AMT 2018 E SMART e AMT 1000 SMART , não há informações sobre a integração com câmeras."
+      ]
+    },
+    {
+      "caso": "07066208",
+      "assunto": "AMT 2018 E SMART - AMT 2018 E Smart - No Descritivo Técnico das centrais AMT 2018 E SMART e AMT 1000 SMART, não há informações sobre a integração com câmeras.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "30/10/2026",
+      "dataLimite": "07/02/2027",
+      "resumo": [
+        "No Descritivo Técnico das centrais AMT 2018 E SMART e AMT 1000 SMART, não há informações sobre a integração com câmeras."
+      ]
+    },
+    {
+      "caso": "07096941",
+      "assunto": "AMT 9000 - AMT 9000 -  Falta informação de tempo para que gere a falha de supervisão Smart no manual",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "10/11/2026",
+      "dataLimite": "18/02/2027",
+      "resumo": [
+        "No manual da AMT 9000 falta a informação do tempo para gerar falha de supervisionamento de dispositivos que é de 60 minutos validado em laboratório."
+      ]
+    },
+    {
+      "caso": "07102900",
+      "assunto": "AMT 2018 E SMART - AMT 2018 E Smart  - Manual do produto não possui a opção de  atualização via AMT Remoto Desktop",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "11/11/2026",
+      "dataLimite": "19/02/2027",
+      "resumo": [
+        "No manual do produto não mencionada sobre a atualização via AMT Remoto Desktop"
+      ]
+    },
+    {
+      "caso": "07110856",
+      "assunto": "XEZ 9000 - Correção da ligação ac no expansor de zona",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Alta",
+      "dataAbertura": "13/11/2026",
+      "dataLimite": "12/01/2027",
+      "resumo": [
+        "No manual XEZ 9000  mostra a ligação incorreta da fonte de alimentação"
+      ]
+    },
+    {
+      "caso": "07121509",
+      "assunto": "Alarmes - Guia compatibilidade centrais de alarme / CFTV não possui central AMT 9000",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "17/11/2026",
+      "dataLimite": "25/02/2027",
+      "resumo": [
+        "Guia compatibilidade centrais de alarme / CFTV não possui central AMT 9000"
+      ]
+    },
+    {
+      "caso": "07123369",
+      "assunto": "AMT 9000 - AMT 9000 -  Configuração de ligação do sensor com descrição invertida",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "17/11/2026",
+      "dataLimite": "25/02/2027",
+      "resumo": [
+        "Descrição das ligações está invertida, o texto da ligação 6.6.13 é referente a ligação \"Duplicação em paralelo SEM a detecção de curto-circuito\" e o texto da ligação 6.6.14 é referente a ligação \"Duplicação em paralelo COM a detecção de curto-circuito\""
+      ]
+    },
+    {
+      "caso": "07141731",
+      "assunto": "XG 4G - XG 4G o guia de compatibilidade não menciona a AMT 9000",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "24/11/2026",
+      "dataLimite": "04/03/2027",
+      "resumo": [
+        "XG 4G o guia de compatibilidade não menciona a AMT 9000"
+      ]
+    },
+    {
+      "caso": "07141304",
+      "assunto": "XG 4G - XG 4G -  Inserir na ficha técnica informação e compatibilidade com a central AMT 9000",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "24/11/2026",
+      "dataLimite": "04/03/2027",
+      "resumo": [
+        "Na ficha técnica do produto não possui informação de compatibilidade com a central AMT 9000"
+      ]
+    },
+    {
+      "caso": "07142769",
+      "assunto": "XG 4G - XG 4G -  Na página o produto não informa a compatibilidade com a AMT 9000",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "24/11/2026",
+      "dataLimite": "04/03/2027",
+      "resumo": [
+        "Na página o produto não informa a compatibilidade com a AMT 9000"
       ]
     }
   ]

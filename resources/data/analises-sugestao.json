@@ -1,6 +1,6 @@
 {
   "produto": "Análises de Sugestões",
-  "atualizadoEm": "27/11/2026",
+  "atualizadoEm": "29/11/2026",
   "casos": [
     {
       "caso": "06444343",
@@ -10,7 +10,7 @@
       "dataAbertura": "29/04/2026",
       "dataLimite": "07/08/2026",
       "resumo": [
-        "Criar opção de renomear PGM via softwares"
+        "-"
       ]
     },
     {
@@ -21,18 +21,7 @@
       "dataAbertura": "03/07/2026",
       "dataLimite": "11/10/2026",
       "resumo": [
-        "Criar um ícone no app ou informação que quando o tempo estiver zerado na aba de configurações informe que a função está desabilitada."
-      ]
-    },
-    {
-      "caso": "06708771",
-      "assunto": "AMT 8000 LITE -",
-      "linhaProduto": "Alarmes",
-      "criticidade": "Média",
-      "dataAbertura": "15/07/2026",
-      "dataLimite": "23/10/2026",
-      "resumo": [
-        "sem resumo no caso"
+        "-"
       ]
     },
     {
@@ -43,7 +32,7 @@
       "dataAbertura": "14/09/2026",
       "dataLimite": "23/12/2026",
       "resumo": [
-        "Padronizar a aba Online > Zonas/Setores e manter como no Android"
+        "Os dados estão no feed"
       ]
     },
     {
@@ -51,10 +40,10 @@
       "assunto": "Guardian Android + Alarmes - Ter opção de receber notificação de falha de rede elétrica com toque diferenciado",
       "linhaProduto": "Guardian",
       "criticidade": "Média",
-      "dataAbertura": "16/10/2026",
-      "dataLimite": "25/10/2026",
+      "dataAbertura": "16/09/2026",
+      "dataLimite": "25/12/2026",
       "resumo": [
-        "Ter opção de receber notificação de falha de rede elétrica com toque diferenciado"
+        "Os dados estão no feed"
       ]
     },
     {
@@ -65,7 +54,7 @@
       "dataAbertura": "22/09/2026",
       "dataLimite": "31/12/2026",
       "resumo": [
-        "Quando inserir o campo 0  no inicio de IP informar que 0 a esquerda não é válido ou ignorar esse campo"
+        "Os dados estão no feed"
       ]
     },
     {
@@ -76,7 +65,7 @@
       "dataAbertura": "08/10/2026",
       "dataLimite": "16/01/2027",
       "resumo": [
-        "Adicionar as demais centrais monitoradas a função: “Gestor de Senha”"
+        "Os dados estão no feed"
       ]
     },
     {
@@ -87,7 +76,7 @@
       "dataAbertura": "09/10/2026",
       "dataLimite": "17/01/2027",
       "resumo": [
-        "Após finalizar a configuração do WIFI, alterar o texto informado."
+        "Sugestão: Após finalizar a configuração do wifi, indicar Verifique se a conexão no Wifi do produto foi finalizado. Aguarde e confirme se o LED Intelbras Cloud permanece aceso continuamente.\""
       ]
     },
     {
@@ -98,7 +87,7 @@
       "dataAbertura": "09/10/2026",
       "dataLimite": "17/01/2027",
       "resumo": [
-        "Implementar controle personalizado de permissões por perfil de usuário"
+        "-"
       ]
     },
     {
@@ -109,7 +98,140 @@
       "dataAbertura": "13/10/2026",
       "dataLimite": "21/01/2027",
       "resumo": [
-        "PGM programada aceitar programação de pulso para o horário de auto ativação"
+        "Atualmente a programação de auto ativação/desativação aceita apenas a função como liga/desliga , acrescentar a função de auto ativação por pulso para que o cliente possa acionar a PGM em um horário especifico com essa funcionalidade."
+      ]
+    },
+    {
+      "caso": "07009979",
+      "assunto": "AMT 8000 PRO - Incluir função de poder particionar a sirene integrada",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "13/10/2026",
+      "dataLimite": "21/01/2027",
+      "resumo": [
+        "A sirene integrada será sempre comum mesmo com a central particionada, a sugestão é poder configurar a sirene integrada para a partição desejada."
+      ]
+    },
+    {
+      "caso": "07037700",
+      "assunto": "Guardian Android + Alarmes - Notificação de disparo com a central particionada chegar com a identificação da partição",
+      "linhaProduto": "Guardian",
+      "criticidade": "Média",
+      "dataAbertura": "21/10/2026",
+      "dataLimite": "29/01/2027",
+      "resumo": [
+        "Atualmente no guardian as notificações de disparo não informam em qual partição a zona está vinculada, sugestão de melhoria é para que no disparo informe zona/partição"
+      ]
+    },
+    {
+      "caso": "07041943",
+      "assunto": "AMT REMOTO DESKTOP - AMT Remoto Desktop  -  Alterar o nome do campo  \"temporizações\" para \"ATV/DTV programada\"",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "22/10/2026",
+      "dataLimite": "30/01/2027",
+      "resumo": [
+        "Trocar nome da aba de \"temporizações\" para \"ATV/DTV programada\" pois o nome atual gera muita confusão com a configuração de tempo de entrada e saída. Com a alteração do nome os clientes deixarão de confundir a configuração feita em cada aba."
+      ]
+    },
+    {
+      "caso": "07049434",
+      "assunto": "AMT REMOTO DESKTOP - AMT Remoto Desktop -  Criar opção de recuperar a senha do administrador",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "26/10/2026",
+      "dataLimite": "03/02/2027",
+      "resumo": [
+        "O software não possui a funcionalidade de recuperar a senha do administrador, criar essa funcionalidade é importante em casos que o cliente por algum motivo perde o acesso."
+      ]
+    },
+    {
+      "caso": "07064099",
+      "assunto": "AMT Remoto Mobile (Android) - AMT Remoto Mobile Android -  Melhoria na função de ajuste de data e hora",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "29/10/2026",
+      "dataLimite": "06/02/2027",
+      "resumo": [
+        "No aplicativo, a configuração de \"Ajustar pelo horário do smartphone\" não fica salva, mesmo após clicar no botão de \"salvar\".",
+        "Foi observado que o comportamento é igual ao software programador AMT Remoto Desktop, ou seja, a configuração não fica salva, apenas ajusta o horário de acordo com o respectivo equipamento usado.",
+        "A sugestão pode ser implementada de algumas formas:",
+        "Alteração do nome do botão para ENVIAR, como é no AMT Remoto Desktop;",
+        "Indicar alguma mensagem na tela que o horário foi ajustado, deixando claro para o cliente que já foi aplicado;",
+        "Deixar o horário em branco e preencher após habilitar a função, como no AMT Remoto Desktop."
+      ]
+    },
+    {
+      "caso": "07064310",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile Android - Melhoria na função de ajuste de data e hora",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "29/10/2026",
+      "dataLimite": "06/02/2027",
+      "resumo": [
+        "No aplicativo, a configuração de \"Ajustar pelo horário do smartphone\" não fica salva, mesmo após clicar no botão de \"salvar\".",
+        "Foi observado que o comportamento é igual ao software programador AMT Remoto Desktop, ou seja, a configuração não fica salva, apenas ajusta o horário de acordo com o respectivo equipamento usado.",
+        "A sugestão pode ser implementada de algumas formas:",
+        "Alteração do nome do botão para ENVIAR, como é no AMT Remoto Desktop;",
+        "Indicar alguma mensagem na tela que o horário foi ajustado, deixando claro para o cliente que já foi aplicado;",
+        "Deixar o horário em branco e preencher após habilitar a função, como no AMT Remoto Desktop."
+      ]
+    },
+    {
+      "caso": "07077941",
+      "assunto": "Guardian Android  +  Alarmes - Guardian Android - Não sincroniza nomes de usuários via Receptor IP",
+      "linhaProduto": "Guardian",
+      "criticidade": "Média",
+      "dataAbertura": "04/11/2026",
+      "dataLimite": "12/02/2027",
+      "resumo": [
+        "Ao cadastrar um central de alarmes para comunicação via Receptor IP e realizar a sincronização de dados, são importados somente as informações de nome de zonas.",
+        "Nas notificações Push e no buffer do app, os usuários aparecem com nome genérico."
+      ]
+    },
+    {
+      "caso": "07078221",
+      "assunto": "Guardian IOS + Alarmes - Guardian Android - Não sincroniza nomes de usuários via Receptor IP",
+      "linhaProduto": "Guardian",
+      "criticidade": "Média",
+      "dataAbertura": "04/11/2026",
+      "dataLimite": "12/02/2027",
+      "resumo": [
+        "Ao cadastrar um central de alarmes para comunicação via Receptor IP e realizar a sincronização de dados, são importados somente as informações de nome de zonas.",
+        "Nas notificações Push e no buffer do app, os usuários aparecem com nome genérico."
+      ]
+    },
+    {
+      "caso": "07096901",
+      "assunto": "Alarmes - Criação de uma corneta/sirene que tenha reprodução de arquivo de áudio em vez do som tradicional das nossas sirenes.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "10/11/2026",
+      "dataLimite": "18/02/2027",
+      "resumo": [
+        "criação de uma corneta/sirene que tenha reprodução de arquivo de áudio em vez do som tradicional das nossas sirenes."
+      ]
+    },
+    {
+      "caso": "07104051",
+      "assunto": "AMT 1000 SMART - Personalização do envio de notificações por usuário.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "11/11/2026",
+      "dataLimite": "19/02/2027",
+      "resumo": [
+        "Personalização individual das notificações enviadas ao aplicativo Guardian via Cloud para cada usuário cadastrado na central."
+      ]
+    },
+    {
+      "caso": "07117850",
+      "assunto": "AMT REMOTO DESKTOP - AMT Remoto Desktop  -  Criai a funcionalidade que permita recuperar ou redefinir a senha de login ao sistema nos casos em que o usuário tenha esquecido ou perdido a senha cadastra",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "16/11/2026",
+      "dataLimite": "24/02/2027",
+      "resumo": [
+        "Criar um meio de recuperar a senha de login do AMT Remoto, pois em muitos casos o cliente necessita reinstalar o software perdendo o banco de dados."
       ]
     }
   ]

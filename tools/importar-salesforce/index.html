@@ -86,6 +86,19 @@
       margin: 1rem 0;
       font-weight: 650;
     }
+    .summary-warning {
+      margin: -0.5rem 0 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #f1aeb5;
+      border-left: 4px solid #b02a37;
+      border-radius: 0.4rem;
+      background: #f8d7da;
+      color: #842029;
+      font-weight: 700;
+    }
+    .summary-warning[hidden] {
+      display: none;
+    }
     .table-wrap {
       overflow-x: auto;
     }
@@ -149,6 +162,8 @@
     </div>
     <p id="status" role="status" aria-live="polite"></p>
     <p id="summary"></p>
+    <p id="summary-warning" class="summary-warning" role="alert" hidden></p>
+    <p id="subject-warning" class="summary-warning" role="alert" hidden></p>
     <div class="table-wrap">
       <table id="preview-table" hidden>
         <thead>
@@ -177,9 +192,12 @@
     const importButton = document.getElementById('import-button');
     const status = document.getElementById('status');
     const summary = document.getElementById('summary');
+    const summaryWarning = document.getElementById('summary-warning');
+    const subjectWarning = document.getElementById('subject-warning');
     const previewTable = document.getElementById('preview-table');
     const previewRows = document.getElementById('preview-rows');
     let parsedCases = null;
+    let incompleteSummaryCount = 0;
 
     function normalize(value) {
       return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -365,16 +383,19 @@
         const productName = value(columns.produto);
         const description = value(columns.descricao);
         const summaryText = value(columns.resumo);
+        const summaryLines = summaryText.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+        const resumoIncompleto = summaryLines.length === 0;
+        const subject = [productName, description].filter(Boolean).join(' - ');
+        const assuntoExcedeuLimite = subject.length > 200;
         try {
-          const subject = [productName, description].filter(Boolean).join(' - ');
           const record = {
             caso: value(columns.caso),
-            assunto: subject,
+            assunto: subject.slice(0, 200),
             linhaProduto: mapProductLine(value(columns.segmento), productName),
             criticidade: mapPriority(value(columns.prioridade)),
             dataAbertura: parseDate(value(columns.abertura), 'Data de abertura'),
             dataLimite: parseDate(value(columns.limite), 'Data limite'),
-            resumo: summaryText.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+            resumo: resumoIncompleto ? ['-'] : summaryLines
           };
           if (!record.caso) {
             throw new Error('Número do caso não informado.');
@@ -382,12 +403,9 @@
           if (!record.assunto) {
             throw new Error('Nome do produto e descrição não informados.');
           }
-          if (!record.resumo.length) {
-            throw new Error('Resumo não informado.');
-          }
-          return { rowNumber, record };
+          return { rowNumber, record, resumoIncompleto, assuntoExcedeuLimite };
         } catch (error) {
-          return { rowNumber, error: error.message };
+          return { rowNumber, error: error.message, resumoIncompleto, assuntoExcedeuLimite };
         }
       });
     }
@@ -417,8 +435,22 @@
       });
       previewTable.hidden = false;
       const errorCount = results.length - validCount;
+      incompleteSummaryCount = results.filter((result) => result.resumoIncompleto).length;
       summary.textContent = `${validCount} linha(s) pronta(s); ${errorCount} com erro. ` +
         (errorCount ? 'Corrija o CSV antes de importar.' : 'Revise os dados antes de confirmar.');
+      summaryWarning.hidden = incompleteSummaryCount === 0;
+      summaryWarning.textContent = incompleteSummaryCount
+        ? `Atenção: ${incompleteSummaryCount} caso(s) sem resumo. O resumo deverá ser atualizado depois.`
+        : '';
+      const linhasAssuntoLongo = results
+        .filter((result) => result.assuntoExcedeuLimite)
+        .map((result) => result.rowNumber);
+      subjectWarning.hidden = linhasAssuntoLongo.length === 0;
+      subjectWarning.textContent = linhasAssuntoLongo.length === 1
+        ? `A linha ${linhasAssuntoLongo[0]} ultrapassou 200 caracteres no assunto. O excedente foi removido.`
+        : linhasAssuntoLongo.length > 1
+          ? `As linhas ${linhasAssuntoLongo.join(', ')} ultrapassaram 200 caracteres no assunto. Os excedentes foram removidos.`
+          : '';
       parsedCases = errorCount === 0 ? results.map((result) => result.record) : null;
       importButton.disabled = !parsedCases || !parsedCases.length || !categorySelect.value;
     }
@@ -428,6 +460,11 @@
       previewTable.hidden = true;
       previewRows.replaceChildren();
       summary.textContent = '';
+      summaryWarning.textContent = '';
+      summaryWarning.hidden = true;
+      subjectWarning.textContent = '';
+      subjectWarning.hidden = true;
+      incompleteSummaryCount = 0;
       importButton.disabled = true;
       status.textContent = '';
       status.dataset.type = '';
@@ -484,7 +521,9 @@
           throw new Error(result.error || 'Não foi possível importar os casos.');
         }
         status.dataset.type = 'success';
-        status.textContent = `${result.message} Confira a alteração no Source Control do VS Code.`;
+        status.textContent = `${result.message}${incompleteSummaryCount
+          ? ` Atenção: ${incompleteSummaryCount} caso(s) sem resumo; será necessário atualizar depois.`
+          : ''} Confira a alteração no Source Control do VS Code.`;
         parsedCases = null;
       } catch (error) {
         status.dataset.type = 'error';

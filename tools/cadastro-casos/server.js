@@ -93,7 +93,7 @@ function formatDate(value, label) {
 }
 
 /** Valida os campos e cria um registro na estrutura usada pelos arquivos de análise. */
-function createCase(input) {
+function createCase(input, requireSummary = false) {
   if (!Object.hasOwn(CATEGORY_FILES, input.categoria)) {
     throw Object.assign(new Error('Selecione uma categoria válida.'), { status: 400 });
   }
@@ -119,8 +119,11 @@ function createCase(input) {
   const resumo = Array.isArray(input.resumo)
     ? input.resumo.filter((item) => typeof item === 'string').map((item) => item.trim()).filter(Boolean)
     : [];
-  if (resumo.length === 0 || resumo.some((item) => item.length > 5000)) {
-    throw Object.assign(new Error('Informe pelo menos um item de resumo (máximo de 5000 caracteres por item).'), {
+  if (requireSummary && resumo.length === 0) {
+    throw Object.assign(new Error('Informe pelo menos um item de resumo.'), { status: 400 });
+  }
+  if (resumo.some((item) => item.length > 5000)) {
+    throw Object.assign(new Error('Cada item do resumo deve ter no máximo 5000 caracteres.'), {
       status: 400
     });
   }
@@ -179,7 +182,7 @@ function writeJsonAtomically(filePath, data) {
 
 /** Atualiza o arquivo selecionado e bloqueia números de caso duplicados. */
 function saveCase(input) {
-  const { categoria, registro } = createCase(input);
+  const { categoria, registro } = createCase(input, true);
   const { fileName, filePath, data } = loadCategoryData(categoria);
   if (data.casos.some((item) => String(item.caso || '').trim() === registro.caso)) {
     throw Object.assign(new Error(`O caso ${registro.caso} já existe nessa categoria.`), { status: 409 });
