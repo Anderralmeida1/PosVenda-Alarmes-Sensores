@@ -1,4 +1,4 @@
-# Painel PV
+# PosVenda Alarmes Sensores
 
 Site estático para consultar casos de análise de produtos e uma ferramenta local
 para cadastrar ou excluir casos nos arquivos JSON do projeto.
