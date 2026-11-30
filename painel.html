@@ -53,7 +53,16 @@
 
         <div class="sidebar-heading sidebar-heading-count">
           <span>Casos Salesforce</span>
-          <span id="contadorCasos" class="badge rounded-pill">0</span>
+          <div class="sidebar-heading-tools">
+            <button type="button" id="toggleBuscaCaso" class="sidebar-search-toggle"
+                    aria-label="Buscar caso pelo número" aria-expanded="false">
+              <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+            <span id="contadorCasos" class="badge rounded-pill">0</span>
+          </div>
+          <input id="buscaCasoSidebar" class="sidebar-case-search" type="search"
+                 inputmode="numeric" aria-label="Buscar caso pelo número"
+                 placeholder="Nº do caso" hidden>
         </div>
         <ul id="sidebarVersions" class="sidebar-nav"></ul>
 

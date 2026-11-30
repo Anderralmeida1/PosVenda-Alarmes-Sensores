@@ -94,8 +94,12 @@ function renderSidebar(versoes) {
   });
 
   $ul.append(
+    '<li id="sidebarSearchEmpty" class="sidebar-search-empty" role="status" hidden>Nenhum caso encontrado.</li>'
+  );
+  $ul.append(
     '<li><a class="sidebar-link" href="#content"><i class="fas fa-arrow-up me-2"></i>Voltar ao topo</a></li>'
   );
+  $('#buscaCasoSidebar').trigger('input');
 }
 
 /** Retorna os registros correspondentes às linhas de produto selecionadas. */
