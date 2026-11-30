@@ -1,4 +1,4 @@
-/* Estilos próprios do Changelog (AMT 2018 E Smart) */
+/* Estilos próprios do painel. */
 
 body {
   /* Fonte e cores base compartilhadas por todas as páginas. */
@@ -138,15 +138,15 @@ body {
   display: block;
   margin: 0 auto;
 }
-.changelog-header {
+.painel-header {
   text-align: center;
 }
-.changelog-header h2 {
+.painel-header h2 {
   margin-top: 1.5rem;
   font-weight: 700;
   color: #1f2d24;
 }
-.changelog-header h3 {
+.painel-header h3 {
   font-weight: 600;
   color: #06a533;
 }
@@ -340,24 +340,14 @@ body {
   color: #1f2d24;
 }
 .caso-resumo-titulo {
-  /* Identifica visualmente o título da lista de resumo. */
+  /* Identifica visualmente o título do resumo. */
   font-weight: 700;
   color: #1f2d24;
 }
-.versao-corpo ul {
-  padding-left: 1.25rem;
-}
-.versao-corpo li {
-  margin-bottom: 0.5rem;
+.caso-resumo-texto {
   line-height: 1.6;
+  margin-bottom: 0.5rem;
 }
-.versao-corpo li::marker {
-  color: #06cb3f;
-}
-.versao-corpo .nota {
-  margin: 0.5rem 0 0;
-}
-
 .version-badge {
   background: #06cb3f;
   color: #fff;

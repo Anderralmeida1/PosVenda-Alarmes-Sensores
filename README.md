@@ -23,7 +23,7 @@ serve apenas para visualizar o site principal.
 
 Nos painéis de casos, os cartões começam recolhidos. Clique no cabeçalho de um
 cartão ou no caso correspondente na barra lateral para expandi-lo e consultar
-o resumo e as datas.
+o resumo em texto corrido, sem marcadores, além das datas.
 
 Use o seletor **Ordenar** para listar os casos mais novos primeiro, ordenar
 pelas datas limite mais próximas ou ordenar a data de abertura em ordem
@@ -64,12 +64,21 @@ as alterações no painel **Source Control** antes de fazer commit.
    A importação não substitui registros existentes e é cancelada se um número de caso
    já existir ou estiver repetido no CSV.
 
-O CSV deve conter as colunas `Número do Caso`, `Nome do Produto`, `Descrição`,
-`Produto Intelbras Segmento`, `Data/Abertura`, `Data limite`, `Prioridade` e
-`Resumo`. O assunto é formado pelo nome do produto e pela descrição; a linha de
-produto vem de `Produto Intelbras Segmento`, exceto quando o nome do produto
-contém `Guardian`. Datas aceitas: `DD/MM/AAAA` ou `AAAA-MM-DD`. Cada linha do
-campo `Resumo` vira um item do resumo no card.
+Exporte como **Delimitado por vírgulas (.csv)** e escolha a codificação
+**UTF-8**. Os formatos `.xls` e `.xlsx` não são aceitos.
+
+O CSV deve conter as colunas `Número do Caso`, `Produto: segmento`, `Nome do
+Produto`, `Descrição`, `Data/Hora de abertura`, `Data Limite`, `Resumo` e
+`Prioridade`. O mapeamento para o JSON é: `Número do Caso` → `caso`;
+`Produto: segmento` → `linhaProduto` (`Alarmes`, `Sensores` ou `Guardian`);
+`Nome do Produto` + `Descrição` → `assunto`; `Data/Hora de abertura` →
+`dataAbertura`; `Data Limite` → `dataLimite`; `Resumo` → `resumo`; e
+`Prioridade` → `criticidade`. A ferramenta também aceita os cabeçalhos antigos
+`Produto Intelbras Segmento`, `Data/Abertura` e `Data Abertura`. A linha de
+produto também será `Guardian` quando o nome do produto contiver `Guardian`.
+Datas aceitas: `DD/MM/AAAA` ou `AAAA-MM-DD`, com ou sem horário; se houver
+horário, ele é ignorado e somente a data é salva. Cada linha do campo `Resumo`
+vira um item do resumo no card.
 
 ## Cadastrar ou excluir pelo GitHub
 

@@ -1,25 +1,19 @@
 /*
- * Página de casos e changelog.
+ * Página de casos.
  *
  * Lê o modelo do parâmetro `modelo` da URL e carrega o arquivo correspondente
- * em resources/data. Os arquivos podem fornecer registros em `casos` (casos
- * Salesforce) ou `versoes` (changelog tradicional). Os campos comuns usados
- * pelos casos incluem caso, criticidade, dataAbertura, dataLimite e resumo.
+ * em resources/data. Os arquivos fornecem registros em `casos`.
  *
  * Exemplo: painel.html?modelo=analises-defeito
  */
-// Arquivo de catálogo que relaciona modelos a documentos associados.
-var MODELOS_URL = 'resources/data/modelos.json';
 var LINHAS_PRODUTO = ['Alarmes', 'Sensores', 'Guardian'];
 var linhasProdutoSelecionadas = [];
 var ordenacaoCasos = 'novos';
 var criticidadeSelecionada = '';
 // Identificador validado recebido na URL.
 var MODELO = modeloDaUrl();
-// Caminho do JSON de dados do modelo selecionado.
-var CHANGELOG_URL = 'resources/data/' + MODELO + '.json';
-// Dados carregados; reutilizados pela busca e pela navegação da sidebar.
-var changelogData = null;
+var CASOS_URL = 'resources/data/' + MODELO + '.json';
+var casosData = null;
 
 // Aguarda a página estar pronta antes de validar a URL e solicitar os dados.
 $(document).ready(function () {
@@ -27,7 +21,7 @@ $(document).ready(function () {
     window.location.replace('index.html');   // sem modelo: volta para a seleção
     return;
   }
-  carregarChangelog();
+  carregarCasos();
 });
 
 /**
@@ -44,24 +38,28 @@ function modeloDaUrl() {
  * Carrega os dados do modelo e inicia a renderização da página.
  * Em caso de falha, apresenta uma mensagem orientando sobre o arquivo e o servidor.
  */
-function carregarChangelog() {
-  $.getJSON(CHANGELOG_URL)
+function carregarCasos() {
+  $.getJSON(CASOS_URL)
     .done(function (data) {
-      changelogData = data;
-      // Aceita tanto o formato de casos quanto o formato antigo de versões.
-      var registros = data.casos || data.versoes || [];
+      if (!data || !Array.isArray(data.casos)) {
+        $('#casosContent').html(
+          '<div class="alert alert-danger">O arquivo de dados não contém uma lista válida de casos.</div>'
+        );
+        return;
+      }
+      casosData = data;
+      var registros = data.casos;
       atribuirIds(registros);
       renderCabecalho(data);
       renderSidebar(registros);
       renderVersoes(registros);
-      renderDocumentosDoModelo();
       bindBusca();
       bindFiltrosLinhaProduto();
       bindFiltroCasos();
     })
     .fail(function () {
-      $('#changelogContent').html(
-        '<div class="alert alert-danger">Não foi possível carregar o arquivo <b>' + esc(CHANGELOG_URL) +
+      $('#casosContent').html(
+        '<div class="alert alert-danger">Não foi possível carregar o arquivo <b>' + esc(CASOS_URL) +
         '</b>. Verifique se ele existe, se o JSON está válido (vírgulas e aspas) e se a página está ' +
         'sendo servida por um servidor web (use o <code>iniciar.bat</code> / <code>iniciar.sh</code>). ' +
         '<a href="index.html">Escolher outro modelo</a></div>'
@@ -74,14 +72,14 @@ function carregarChangelog() {
  * @param {Object} data Dados gerais do arquivo JSON do modelo.
  */
 function renderCabecalho(data) {
-  $('#headerTitulo').text(' ');
+  $('#headerTitulo').text('Casos Salesforce');
   $('#headerProduto').text(data.produto || '');
   $('#headerData').text('Atualizado em ' + (data.atualizadoEm || ''));
   document.title = 'Painel PV';
 }
 
 /**
- * Cria os links dos casos/versões e atualiza o contador da sidebar.
+ * Cria os links dos casos e atualiza o contador da sidebar.
  * @param {Array<Object>} versoes Registros já preparados com identificadores.
  */
 function renderSidebar(versoes) {
@@ -91,7 +89,7 @@ function renderSidebar(versoes) {
   ordenarVersoes(versoes).forEach(function (v) {
     var $li = $('<li>');
     var $a = $('<a>', { 'class': 'sidebar-link', href: '#versao-' + v._id });
-    $a.append(document.createTextNode('Caso ' + (v.caso || v.versao || '')));
+    $a.append(document.createTextNode('Caso ' + (v.caso || '')));
     $ul.append($li.append($a));
   });
 
@@ -130,33 +128,11 @@ function linhasDeProdutoDoRegistro(versao) {
 }
 
 /**
- * Exibe links para outros documentos cadastrados para o mesmo modelo.
- * Não altera a sidebar se o modelo não possuir documentos relacionados.
- */
-function renderDocumentosDoModelo() {
-  $.getJSON(MODELOS_URL).done(function (data) {
-    var modelo = (data.modelos || []).filter(function (m) {
-      return (m.documentos || []).some(function (d) { return d.arquivo === MODELO; });
-    })[0];
-    if (!modelo || modelo.documentos.length < 2) { return; }
-
-    var $ul = $('#sidebarDocumentos').empty();
-    modelo.documentos.forEach(function (d) {
-      var $a = $('<a>', { 'class': 'sidebar-link' + (d.arquivo === MODELO ? ' active' : ''),
-                          href: 'painel.html?modelo=' + d.arquivo });
-      $a.append('<i class="fas fa-file-alt me-2"></i>').append(document.createTextNode(d.rotulo));
-      $ul.append($('<li>').append($a));
-    });
-    $('#sidebarDocumentosBloco').removeClass('d-none');
-  });
-}
-
-/**
- * Renderiza todos os casos/versões em ordem cronológica decrescente.
+ * Renderiza todos os casos em ordem cronológica decrescente.
  * @param {Array<Object>} versoes Registros a serem exibidos.
  */
 function renderVersoes(versoes) {
-  var $c = $('#changelogContent').empty();
+  var $c = $('#casosContent').empty();
 
   if (!versoes || !versoes.length) {
     $c.html('<div class="alert alert-warning">Nenhum caso encontrado com os filtros selecionados.</div>');
@@ -169,8 +145,9 @@ function renderVersoes(versoes) {
     var produtoDefinido = linhasDeProdutoDoRegistro(v).length > 0;
     var classeDataLimite = dataLimiteEmAte15Dias(
       v.dataLimite,
-      changelogData && changelogData.atualizadoEm
+      casosData && casosData.atualizadoEm
     ) ? ' data-limite-proxima' : '';
+    var resumoHtml = renderResumoTexto(v.resumo);
 
     var html =
       '<article class="versao-item" id="versao-' + id + '">' +
@@ -196,12 +173,24 @@ function renderVersoes(versoes) {
               '<p class="text-muted' + classeDataLimite + '"><i>Data Limite: ' + esc(v.dataLimite || '') + '</i></p>' +
             '</div>' +
           '<h5 class="caso-resumo-titulo">Resumo</h5>' +
-          renderLista(v.resumo) +
+          resumoHtml +
         '</div>' +
       '</article>';
 
     $c.append(html);
   });
+}
+
+/** Exibe o resumo dos casos como texto corrido, sem marcadores. */
+function renderResumoTexto(resumo) {
+  if (!resumo || (Array.isArray(resumo) && !resumo.length)) { return ''; }
+  if (typeof resumo === 'string') {
+    resumo = [resumo];
+  }
+  if (!Array.isArray(resumo) || !resumo.every(function (item) { return typeof item === 'string'; })) {
+    return '';
+  }
+  return '<p class="caso-resumo-texto">' + esc(resumo.join(' ')) + '</p>';
 }
 
 // Permite expandir ou recolher o resumo pelo cabeçalho do card.
@@ -258,27 +247,6 @@ function classeDaCriticidade(criticidade) {
   }
 }
 
-/**
- * Converte uma lista de resumo/alterações em HTML, inclusive listas aninhadas.
- * Itens podem ser strings ou objetos com texto, subitens, obs e nota.
- * @param {Array<string|Object>} itens Itens a exibir.
- * @returns {string} HTML da lista ou string vazia se não houver itens.
- */
-function renderLista(itens) {
-  if (!itens || !itens.length) { return ''; }
-  var h = '<ul>';
-  itens.forEach(function (it) {
-    if (typeof it === 'string') {
-      h += '<li>' + fmt(it) + '</li>';
-      return;
-    }
-    var filhos = (it.obs ? ['Obs: ' + it.obs] : []).concat(it.subitens || []);
-    h += '<li>' + fmt(it.texto || '') + (filhos.length ? renderLista(filhos) : '') +
-         (it.nota ? '<p class="nota">' + fmt(it.nota) + '</p>' : '') + '</li>';
-  });
-  return h + '</ul>';
-}
-
 /** Conecta o campo de busca ao filtro acionado a cada alteração de texto. */
 function bindBusca() {
   $('#buscaInput').on('input', function () {
@@ -288,7 +256,7 @@ function bindBusca() {
 
 /** Conecta as caixas de seleção dos filtros por linha de produto. */
 function bindFiltrosLinhaProduto() {
-  if (!changelogData || !Array.isArray(changelogData.casos)) { return; }
+  if (!casosData) { return; }
 
   var $filtros = $('#filtrosLinhaProduto').prop('hidden', false);
   $filtros.on('click', 'button[data-linha-produto]', function () {
@@ -300,7 +268,7 @@ function bindFiltrosLinhaProduto() {
       return LINHAS_PRODUTO.indexOf(linha) !== -1;
     });
 
-    var registros = changelogData.casos || [];
+    var registros = casosData.casos;
     renderSidebar(filtrarPorCriticidade(filtrarPorLinhaProduto(registros)));
     var termoBusca = String($('#buscaInput').val() || '').toLowerCase().trim();
     filtrarVersoes(termoBusca);
@@ -309,7 +277,7 @@ function bindFiltrosLinhaProduto() {
 
 /** Conecta o seletor de ordenação e filtro por criticidade dos casos. */
 function bindFiltroCasos() {
-  if (!changelogData || !Array.isArray(changelogData.casos)) { return; }
+  if (!casosData) { return; }
 
   $('#filtroCasos').on('change', function () {
     var valor = $(this).val();
@@ -331,7 +299,7 @@ function bindFiltroCasos() {
     $('#limparFiltroCasos').prop('hidden', !valor);
 
     var registros = filtrarPorCriticidade(
-      filtrarPorLinhaProduto(changelogData.casos || [])
+      filtrarPorLinhaProduto(casosData.casos)
     );
     renderSidebar(registros);
     var termoBusca = String($('#buscaInput').val() || '').toLowerCase().trim();
@@ -350,7 +318,7 @@ function bindFiltroCasos() {
  * @param {string} termo Texto digitado pelo usuário.
  */
 function filtrarVersoes(termo) {
-  var versoes = (changelogData && (changelogData.casos || changelogData.versoes)) || [];
+  var versoes = (casosData && casosData.casos) || [];
   versoes = filtrarPorCriticidade(filtrarPorLinhaProduto(versoes));
 
   if (!termo) {
@@ -361,14 +329,13 @@ function filtrarVersoes(termo) {
   var t = normalizar(termo);
   var filtradas = versoes.filter(function (v) {
     var texto = [
-      v.caso, v.assunto, v.criticidade, v.dataAbertura, v.dataLimite,
-      v.versao, v.data, v.dataExtenso, v.titulo
-    ].concat(textosDe(v.resumo), textosDe(v.alteracoes)).join(' ');
+      v.caso, v.assunto, v.criticidade, v.dataAbertura, v.dataLimite
+    ].concat(textosDe(v.resumo)).join(' ');
     return normalizar(texto).indexOf(t) !== -1;
   });
 
   if (!filtradas.length) {
-    $('#changelogContent').html(
+    $('#casosContent').html(
       termo
         ? '<div class="alert alert-warning">Nenhum resultado encontrado para: <b>' + esc(termo) + '</b></div>'
         : '<div class="alert alert-warning">Nenhum caso encontrado com os filtros selecionados.</div>'
@@ -381,7 +348,7 @@ function filtrarVersoes(termo) {
 // Se a busca escondeu o destino escolhido na sidebar, restaura os registros antes de navegar.
 $(document).on('click', '#sidebarVersions a[href^="#versao-"]', function () {
   var id = $(this).attr('href').substring(1);
-  if ($('#' + id).length || !changelogData) { return; }
+  if ($('#' + id).length || !casosData) { return; }
   $('#buscaInput').val('');
   filtrarVersoes('');
   $(this).trigger('click');
@@ -406,8 +373,8 @@ function ordenarVersoes(versoes) {
       }
     }
     if (ordenacaoCasos === 'abertura-crescente' || ordenacaoCasos === 'abertura-decrescente') {
-      var aberturaA = timestampData(a.dataAbertura || a.data);
-      var aberturaB = timestampData(b.dataAbertura || b.data);
+      var aberturaA = timestampData(a.dataAbertura);
+      var aberturaB = timestampData(b.dataAbertura);
       if (aberturaA === null && aberturaB !== null) { return 1; }
       if (aberturaA !== null && aberturaB === null) { return -1; }
       if (aberturaA !== null && aberturaB !== null && aberturaA !== aberturaB) {
@@ -416,7 +383,7 @@ function ordenarVersoes(versoes) {
           : aberturaB - aberturaA;
       }
     }
-    return parseData(b.dataAbertura || b.data) - parseData(a.dataAbertura || a.data);
+    return parseData(b.dataAbertura) - parseData(a.dataAbertura);
   });
 }
 
@@ -438,7 +405,7 @@ function slug(versao) {
 function atribuirIds(versoes) {
   var usados = {};
   ordenarVersoes(versoes).forEach(function (v) {
-    var base = slug(v.caso || v.versao);
+    var base = slug(v.caso);
     usados[base] = (usados[base] || 0) + 1;
     v._id = usados[base] > 1 ? base + '-' + usados[base] : base;
   });
@@ -447,17 +414,6 @@ function atribuirIds(versoes) {
 /** Escapa texto antes de inseri-lo em uma string HTML. */
 function esc(s) {
   return $('<div>').text(s == null ? '' : String(s)).html();
-}
-
-/**
- * Escapa o texto e aplica a sintaxe simples de negrito, itálico, vermelho e quebra de linha.
- */
-function fmt(s) {
-  return esc(s)
-    .replace(/!!(.+?)!!/g, '<strong class="text-danger">$1</strong>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^*])\*(?!\*)(.+?)\*(?!\*)/g, '$1<em>$2</em>')
-    .replace(/\n/g, '<br>');
 }
 
 /** Remove acentos e converte texto para facilitar buscas sem distinção de caixa. */

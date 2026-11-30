@@ -139,9 +139,8 @@
       <label for="csv-file">Arquivo CSV</label>
       <input id="csv-file" type="file" accept=".csv,text/csv">
       <p class="hint">
-        Colunas esperadas: Número do Caso, Nome do Produto, Descrição, Produto Intelbras Segmento,
-        Data/Abertura, Data limite, Prioridade e Resumo. Cabeçalhos não diferenciam maiúsculas
-        ou acentos.
+        Formato recomendado: CSV delimitado por vírgulas (.csv), codificação UTF-8. Não use .xls
+        ou .xlsx.
       </p>
     </div>
     <div class="actions">
@@ -271,18 +270,22 @@
 
     function parseDate(value, label) {
       const text = String(value || '').trim();
+      const dateText = text.replace(
+        /(?:[T ,]+\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:\s*(?:AM|PM))?(?:\s*(?:Z|[+-]\d{2}:?\d{2}))?)$/i,
+        ''
+      );
       let day;
       let month;
       let year;
-      let match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      let match = dateText.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
       if (match) {
         year = Number(match[1]);
         month = Number(match[2]);
         day = Number(match[3]);
       } else {
-        match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        match = dateText.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
         if (!match) {
-          throw new Error(`${label}: data inválida "${text}". Use DD/MM/AAAA ou AAAA-MM-DD.`);
+          throw new Error(`${label}: data inválida "${text}". Use DD/MM/AAAA ou AAAA-MM-DD, com ou sem horário.`);
         }
         const first = Number(match[1]);
         const second = Number(match[2]);
@@ -346,8 +349,8 @@
         caso: findColumn(headers, ['Numero do Caso', 'Número do Caso']),
         produto: findColumn(headers, ['Nome do Produto', 'Produto']),
         descricao: findColumn(headers, ['Descrição', 'Descricao']),
-        segmento: findColumn(headers, ['Produto Intelbras Segmento']),
-        abertura: findColumn(headers, ['Data/Abertura', 'Data Abertura']),
+        segmento: findColumn(headers, ['Produto: segmento', 'Produto Intelbras Segmento']),
+        abertura: findColumn(headers, ['Data/Hora de abertura', 'Data/Abertura', 'Data Abertura']),
         limite: findColumn(headers, ['Data limite', 'Data Limite']),
         prioridade: findColumn(headers, ['Prioridade']),
         resumo: findColumn(headers, ['Resumo'])
