@@ -21,6 +21,10 @@ serve apenas para visualizar o site principal.
    extensão **Live Server** e usar **Open with Live Server** no `index.html`.
 2. No navegador, escolha uma categoria para consultar os casos.
 
+Use o botão de tema no canto superior direito para alternar entre os modos
+claro e escuro. Na primeira visita, o painel segue a preferência do sistema;
+depois, mantém a escolha salva no navegador.
+
 Nos painéis de casos, os cartões começam recolhidos. Clique no cabeçalho de um
 cartão ou no caso correspondente na barra lateral para expandi-lo e consultar
 o resumo em texto corrido, sem marcadores, além das datas.

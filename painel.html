@@ -6,10 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="description" content="Casos em aberto para tratativa pela equipe do PeD">
   <meta name="author" content="Intelbras">
-  <title>Painel PV</title>
+  <title>Pós Venda - Alarmes e Sensores</title>
+  <script src="resources/js/tema.js"></script>
 
   <!-- Ícone exibido na aba do navegador. -->
-  <link rel="shortcut icon" href="resources/img/fav.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="resources/img/intelbras-favicon.png">
 
   <!-- Bibliotecas e fontes externas usadas pela interface. -->
   <!-- MDB UI Kit CSS -->
@@ -29,6 +30,7 @@
   <!-- Estilos da biblioteca e estilos próprios do projeto. -->
   <link rel="stylesheet" href="resources/css/app.css">
   <link rel="stylesheet" href="resources/css/style.css">
+  <link rel="stylesheet" href="resources/css/tema.css">
 </head>
 <body>
   <!-- Layout de duas áreas: navegação lateral e conteúdo principal. -->
@@ -77,6 +79,16 @@
           <i class="hamburger align-self-center"></i>
         </a>
       </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle
+              aria-label="Tema escuro" aria-pressed="false">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"></path>
+        </svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+      </button>
 
       <main id="content" class="content">
         <div class="container col-9" id="manualContent">

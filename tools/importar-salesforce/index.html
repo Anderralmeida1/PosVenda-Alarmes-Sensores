@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel PV - Importar CSV do Salesforce</title>
+  <title>Pós Venda - Alarmes e Sensores</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../resources/img/intelbras-favicon.png">
+  <script src="../../resources/js/tema.js"></script>
   <style>
     :root {
       font-family: "Segoe UI", Arial, sans-serif;
@@ -129,8 +131,19 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../../resources/css/tema.css">
 </head>
-<body>
+<body class="pagina-ferramenta">
+  <button type="button" class="theme-toggle" data-theme-toggle
+          aria-label="Tema escuro" aria-pressed="false">
+    <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"></path>
+    </svg>
+    <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </svg>
+  </button>
   <main>
     <h1>Importar CSV do Salesforce</h1>
     <p class="intro">

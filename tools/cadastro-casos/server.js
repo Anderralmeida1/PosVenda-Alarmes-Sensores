@@ -15,6 +15,9 @@ const MAX_IMPORT_BODY_BYTES = 10 * 1024 * 1024;
 const MAX_IMPORT_CASES = 1000;
 const INDEX_PATH = path.join(__dirname, 'index.html');
 const IMPORT_PATH = path.resolve(__dirname, '..', 'importar-salesforce', 'index.html');
+const THEME_SCRIPT_PATH = path.resolve(__dirname, '..', '..', 'resources', 'js', 'tema.js');
+const THEME_STYLES_PATH = path.resolve(__dirname, '..', '..', 'resources', 'css', 'tema.css');
+const INTELBRAS_FAVICON_PATH = path.resolve(__dirname, '..', '..', 'resources', 'img', 'intelbras-favicon.png');
 const DATA_DIRECTORY = path.resolve(__dirname, '..', '..', 'resources', 'data');
 
 // Lista permitida: os valores recebidos nunca são usados como caminho arbitrário.
@@ -288,6 +291,36 @@ function deleteCase(input) {
 /** Serve as páginas locais e as APIs de consulta, cadastro, exclusão e importação. */
 const server = http.createServer(async (request, response) => {
   const requestUrl = new URL(request.url, `http://${HOST}:${PORT}`);
+
+  if (request.method === 'GET' && requestUrl.pathname === '/resources/js/tema.js') {
+    response.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    response.end(fs.readFileSync(THEME_SCRIPT_PATH));
+    return;
+  }
+
+  if (request.method === 'GET' && requestUrl.pathname === '/resources/css/tema.css') {
+    response.writeHead(200, {
+      'Content-Type': 'text/css; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    response.end(fs.readFileSync(THEME_STYLES_PATH));
+    return;
+  }
+
+  if (request.method === 'GET' && requestUrl.pathname === '/resources/img/intelbras-favicon.png') {
+    response.writeHead(200, {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=86400',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    response.end(fs.readFileSync(INTELBRAS_FAVICON_PATH));
+    return;
+  }
 
   if (request.method === 'GET' && (requestUrl.pathname === '/' || requestUrl.pathname === '/index.html')) {
     response.writeHead(200, {

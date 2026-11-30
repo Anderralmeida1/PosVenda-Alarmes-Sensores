@@ -1,6 +1,6 @@
 {
   "produto": "Análises de Defeito",
-  "atualizadoEm": "29/11/2026",
+  "atualizadoEm": "30/11/2026",
   "casos": [
     {
       "caso": "06897829",
@@ -99,17 +99,6 @@
       "dataLimite": "07/01/2027",
       "resumo": [
         "AMT remoto Mobile apresentando comportamento incorreto, alterando posições de memoria nas centrais AMT 2018 SMART e AMT 1000 SMART, destinada ao controle remoto Indevidamente."
-      ]
-    },
-    {
-      "caso": "06964954",
-      "assunto": "AMT Remoto Mobile (Android) - APP bloqueando leitura dos controles remotos pelo Amt remoto desktop",
-      "linhaProduto": "Alarmes",
-      "criticidade": "Média",
-      "dataAbertura": "29/09/2026",
-      "dataLimite": "07/01/2027",
-      "resumo": [
-        "App AMT remoto Mobile alterando registros indevidamente na memoria da central, fazendo com que controle remoto registrados não sejam exibidos pelo AMT remoto desktop."
       ]
     },
     {
