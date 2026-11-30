@@ -48,7 +48,7 @@ body {
   display: block;
 }
 .sidebar-heading-count {
-  /* Mantém o contador alinhado ao título da seção da sidebar. */
+  /* Alinha o título e os controles, reservando uma linha inteira para a busca aberta. */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -337,7 +337,7 @@ body {
   /* Mantém a faixa inteira do cabeçalho como controle de expandir/recolher. */
   display: flex;
   align-items: center;
-  column-gap: 0.5rem; /* aumente ou diminua o espaço */
+  column-gap: 0.5rem;
   width: 100%;
   padding: 1rem 1.25rem;
   border: 0;
@@ -373,7 +373,7 @@ body {
   transform: rotate(180deg);
 }
 .caso-periodo {
-  /* Apresenta abertura à esquerda e data limite à direita na mesma linha. */
+  /* Apresenta as datas lado a lado quando há espaço. */
   display: flex;
   justify-content: space-between;
   gap: 1rem;

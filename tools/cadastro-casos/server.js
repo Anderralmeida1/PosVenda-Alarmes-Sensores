@@ -1,5 +1,5 @@
 /*
- * Servidor local para o formulário de cadastro de casos.
+ * Servidor local para os formulários de cadastro, exclusão e importação de casos.
  * Escuta somente em 127.0.0.1 e grava nos JSONs do próprio workspace.
  * Usa apenas módulos nativos do Node.js; nenhum token do GitHub é necessário.
  */
@@ -92,7 +92,10 @@ function formatDate(value, label) {
   return `${day}/${month}/${year}`;
 }
 
-/** Valida os campos e cria um registro na estrutura usada pelos arquivos de análise. */
+/**
+ * Valida e normaliza os dados para cadastro manual ou importação.
+ * O resumo é obrigatório no cadastro manual e pode ficar vazio na importação.
+ */
 function createCase(input, requireSummary = false) {
   if (!Object.hasOwn(CATEGORY_FILES, input.categoria)) {
     throw Object.assign(new Error('Selecione uma categoria válida.'), { status: 400 });
@@ -180,7 +183,7 @@ function writeJsonAtomically(filePath, data) {
   }
 }
 
-/** Atualiza o arquivo selecionado e bloqueia números de caso duplicados. */
+/** Adiciona o caso à categoria selecionada e bloqueia números duplicados. */
 function saveCase(input) {
   const { categoria, registro } = createCase(input, true);
   const { fileName, filePath, data } = loadCategoryData(categoria);
@@ -282,7 +285,7 @@ function deleteCase(input) {
   };
 }
 
-/** Cria o servidor local com apenas a página do formulário e a rota de gravação. */
+/** Serve as páginas locais e as APIs de consulta, cadastro, exclusão e importação. */
 const server = http.createServer(async (request, response) => {
   const requestUrl = new URL(request.url, `http://${HOST}:${PORT}`);
 
@@ -320,7 +323,7 @@ const server = http.createServer(async (request, response) => {
   }
 
   if (['POST', 'DELETE'].includes(request.method) && requestUrl.pathname === '/api/casos') {
-    // Aceita somente requisições feitas pela página local do próprio formulário.
+    // Rejeita origens externas quando a requisição inclui o cabeçalho Origin.
     const expectedOrigin = `http://${HOST}:${PORT}`;
     if (request.headers.origin && request.headers.origin !== expectedOrigin) {
       sendJson(response, 403, { error: 'Origem da requisição não permitida.' });

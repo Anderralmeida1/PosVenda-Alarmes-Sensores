@@ -132,7 +132,7 @@ function linhasDeProdutoDoRegistro(versao) {
 }
 
 /**
- * Renderiza todos os casos em ordem cronológica decrescente.
+ * Renderiza os casos informados conforme a ordenação selecionada.
  * @param {Array<Object>} versoes Registros a serem exibidos.
  */
 function renderVersoes(versoes) {
@@ -251,7 +251,7 @@ function classeDaCriticidade(criticidade) {
   }
 }
 
-/** Conecta o campo de busca ao filtro acionado a cada alteração de texto. */
+/** Conecta o campo de busca textual, quando presente, ao filtro dos casos. */
 function bindBusca() {
   $('#buscaInput').on('input', function () {
     filtrarVersoes($(this).val().toLowerCase().trim());
@@ -349,7 +349,7 @@ function filtrarVersoes(termo) {
   renderVersoes(filtradas);   // o sidebar NÃO é filtrado
 }
 
-// Se a busca escondeu o destino escolhido na sidebar, restaura os registros antes de navegar.
+// Se a busca textual ocultou o cartão, restaura os casos antes de navegar pelo sidebar.
 $(document).on('click', '#sidebarVersions a[href^="#versao-"]', function () {
   var id = $(this).attr('href').substring(1);
   if ($('#' + id).length || !casosData) { return; }

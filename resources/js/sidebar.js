@@ -1,6 +1,6 @@
 /*
  * Comportamentos da navegação lateral:
- * alternância do menu, fechamento em telas pequenas e rolagem até as âncoras.
+ * busca por número, alternância do menu, fechamento em telas pequenas e rolagem.
  */
 $(function () {
 
@@ -67,7 +67,7 @@ $(function () {
     // O fragmento do link corresponde ao id criado durante a renderização.
     var id = $link.attr('href').substring(1);
     var $item = $('#' + id);
-    // Se o filtro ocultou o registro, adcasos.js restaura a lista antes de navegar.
+    // Se a busca textual ocultou o cartão, adcasos.js restaura os casos antes de navegar.
     if (!$item.length) { return; }
 
     $item.find('.caso-cabecalho').attr('aria-expanded', 'true');
