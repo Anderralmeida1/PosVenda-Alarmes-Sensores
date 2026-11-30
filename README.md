@@ -1,4 +1,4 @@
-# PosVenda Alarmes Sensores
+# PosVenda-Alarmes-Sensores
 
 Site estático para consultar casos de análise de produtos e uma ferramenta local
 para cadastrar ou excluir casos nos arquivos JSON do projeto.
@@ -21,14 +21,20 @@ serve apenas para visualizar o site principal.
    extensão **Live Server** e usar **Open with Live Server** no `index.html`.
 2. No navegador, escolha uma categoria para consultar os casos.
 
+Use o botão de tema no canto superior direito para alternar entre os modos
+claro e escuro. Na primeira visita, o painel segue a preferência do sistema;
+depois, mantém a escolha salva no navegador.
+
 Nos painéis de casos, os cartões começam recolhidos. Clique no cabeçalho de um
 cartão ou no caso correspondente na barra lateral para expandi-lo e consultar
-o resumo e as datas.
+o resumo em texto corrido, sem marcadores, além das datas.
 
-Use o seletor **Ordenar** para listar os casos mais novos primeiro ou ordenar
-pelas datas limite mais próximas. Também é possível filtrar por criticidade;
-use o botão **X** ao lado do seletor para limpar a seleção e voltar à lista
-completa.
+Use o seletor **Ordenar** para listar os casos mais novos primeiro, ordenar
+pelas datas limite mais próximas ou ordenar a data de abertura em ordem
+crescente (mais antiga primeiro) ou decrescente (mais recente primeiro).
+Também é possível filtrar por criticidade; use o botão **X** ao lado do
+seletor para limpar a seleção e voltar à ordenação padrão, com os casos mais
+novos primeiro.
 
 O site precisa ser servido por HTTP para ler os arquivos JSON. Abrir `index.html`
 diretamente como `file://` pode impedir o carregamento dos dados. O site também
@@ -52,6 +58,33 @@ Abra a ferramenta pelo endereço local acima, não pelo arquivo
 página estiver em uso. Ele escuta somente no próprio computador e grava as
 alterações nos arquivos em `resources/data/` da pasta aberta no VS Code. Confira
 as alterações no painel **Source Control** antes de fazer commit.
+
+### Importar casos do Salesforce
+
+1. Inicie a tarefa **Iniciar formulário de casos** e abra
+   `http://127.0.0.1:4179/importar-salesforce`.
+2. Selecione o JSON de destino e o CSV exportado do Salesforce.
+3. Analise a prévia; todas as linhas precisam estar válidas para habilitar a importação.
+   A importação não substitui registros existentes e é cancelada se um número de caso
+   já existir ou estiver repetido no CSV.
+
+Exporte como **Delimitado por vírgulas (.csv)** e escolha a codificação
+**UTF-8**. Os formatos `.xls` e `.xlsx` não são aceitos.
+
+O CSV deve conter as colunas `Número do Caso`, `Produto: segmento`, `Nome do
+Produto`, `Descrição`, `Data/Hora de abertura`, `Data Limite`, `Resumo` e
+`Prioridade`. O mapeamento para o JSON é: `Número do Caso` → `caso`;
+`Produto: segmento` → `linhaProduto` (`Alarmes`, `Sensores` ou `Guardian`);
+`Nome do Produto` + `Descrição` → `assunto`; `Data/Hora de abertura` →
+`dataAbertura`; `Data Limite` → `dataLimite`; `Resumo` → `resumo`; e
+`Prioridade` → `criticidade`. A ferramenta também aceita os cabeçalhos antigos
+`Produto Intelbras Segmento`, `Data/Abertura` e `Data Abertura`. A linha de
+produto também será `Guardian` quando o nome do produto contiver `Guardian`.
+Datas aceitas: `DD/MM/AAAA` ou `AAAA-MM-DD`, com ou sem horário; se houver
+horário, ele é ignorado e somente a data é salva. Cada linha do campo `Resumo`
+vira um item do resumo no card. O assunto é limitado a 200 caracteres,
+incluindo espaços; se ultrapassar esse limite, o excedente é removido e a
+prévia informa quais linhas foram ajustadas.
 
 ## Cadastrar ou excluir pelo GitHub
 
@@ -125,7 +158,8 @@ uma lista `casos`. Os registros usam esta estrutura:
 }
 ```
 
-`assunto` é obrigatório e aparece abaixo do número do caso na faixa verde.
+`assunto` é obrigatório, aparece abaixo do número do caso na faixa verde e
+aceita até 200 caracteres, contando os espaços.
 `linhaProduto` aceita `Alarmes`, `Sensores` ou `Guardian`. Se estiver vazia ou
 ausente, o caso permanece visível com um aviso de produto não definido. No
 painel, os filtros são botões flutuantes: os selecionados ficam verdes e podem

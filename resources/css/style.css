@@ -1,4 +1,4 @@
-/* Estilos próprios do Changelog (AMT 2018 E Smart) */
+/* Estilos próprios do painel. */
 
 body {
   /* Fonte e cores base compartilhadas por todas as páginas. */
@@ -48,15 +48,71 @@ body {
   display: block;
 }
 .sidebar-heading-count {
-  /* Mantém o contador alinhado ao título da seção da sidebar. */
+  /* Alinha o título e os controles, reservando uma linha inteira para a busca aberta. */
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.35rem;
+  padding-right: 0.25rem;
+  padding-left: 0.25rem;
 }
 .sidebar-heading-count .badge {
   background: #06cb3f;
   color: #fff;
   font-size: 0.75rem;
+}
+.sidebar-heading-tools {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.25rem;
+}
+.sidebar-case-search {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  height: 1.7rem;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  color: #333;
+  font: inherit;
+  font-size: 0.7rem;
+  box-sizing: border-box;
+}
+.sidebar-case-search[hidden] {
+  display: none;
+}
+.sidebar-case-search:focus-visible,
+.sidebar-search-toggle:focus-visible {
+  outline: 2px solid rgba(6, 203, 63, 0.55);
+  outline-offset: 1px;
+}
+.sidebar-search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #495057;
+  cursor: pointer;
+}
+.sidebar-search-toggle:hover {
+  background: #e6f9ec;
+  color: #05a534;
+}
+.sidebar-search-empty {
+  padding: 0.5rem 1rem;
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+.sidebar-search-empty[hidden] {
+  display: none;
 }
 
 .sidebar-nav {
@@ -138,15 +194,15 @@ body {
   display: block;
   margin: 0 auto;
 }
-.changelog-header {
+.painel-header {
   text-align: center;
 }
-.changelog-header h2 {
+.painel-header h2 {
   margin-top: 1.5rem;
   font-weight: 700;
   color: #1f2d24;
 }
-.changelog-header h3 {
+.painel-header h3 {
   font-weight: 600;
   color: #06a533;
 }
@@ -166,7 +222,7 @@ body {
   width: fit-content;
   margin: 1rem 0 1rem auto;
   padding: 0.4rem;
-  border-radius: 999px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 0.2rem 0.8rem rgba(31, 45, 36, 0.16);
 }
@@ -178,7 +234,7 @@ body {
   max-width: 13rem;
   padding: 0.4rem 2rem 0.4rem 0.75rem;
   border: 1px solid #dce5df;
-  border-radius: 999px;
+  border-radius: 14px;
   background-color: #fff;
   color: #495057;
   font: inherit;
@@ -219,7 +275,7 @@ body {
   min-height: 2.5rem;
   padding: 0.45rem 0.9rem;
   border: 1px solid #06a533;
-  border-radius: 999px;
+  border-radius: 14px;
   background: #fff;
   color: #087b2d;
   font: inherit;
@@ -241,10 +297,16 @@ body {
 @media (max-width: 600px) {
   .filtros-linha-produto {
     top: 4rem;
+    width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
   }
   .filtro-casos-select {
+    flex: 0 0 100%;
+    width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
   }
   .filtro-linha-produto {
     padding-right: 0.7rem;
@@ -275,6 +337,7 @@ body {
   /* Mantém a faixa inteira do cabeçalho como controle de expandir/recolher. */
   display: flex;
   align-items: center;
+  column-gap: 0.5rem;
   width: 100%;
   padding: 1rem 1.25rem;
   border: 0;
@@ -310,7 +373,7 @@ body {
   transform: rotate(180deg);
 }
 .caso-periodo {
-  /* Apresenta abertura à esquerda e data limite à direita na mesma linha. */
+  /* Apresenta as datas lado a lado quando há espaço. */
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -333,24 +396,14 @@ body {
   color: #1f2d24;
 }
 .caso-resumo-titulo {
-  /* Identifica visualmente o título da lista de resumo. */
+  /* Identifica visualmente o título do resumo. */
   font-weight: 700;
   color: #1f2d24;
 }
-.versao-corpo ul {
-  padding-left: 1.25rem;
-}
-.versao-corpo li {
-  margin-bottom: 0.5rem;
+.caso-resumo-texto {
   line-height: 1.6;
+  margin-bottom: 0.5rem;
 }
-.versao-corpo li::marker {
-  color: #06cb3f;
-}
-.versao-corpo .nota {
-  margin: 0.5rem 0 0;
-}
-
 .version-badge {
   background: #06cb3f;
   color: #fff;
@@ -362,19 +415,24 @@ body {
 .versao-titulo .version-badge {
   background: #fff;
   color: #05a534;
+  flex-shrink: 0;
+  text-align: center;
+  white-space: nowrap;
 }
 .versao-titulo .criticidade-baixa {
   /* Cores das letras para cada nível; o fundo do badge permanece branco. */
   color: #198754;
 }
 .versao-titulo .criticidade-media {
-  color: #d98200;
+  color: #f5b504;
 }
 .versao-titulo .criticidade-alta {
-  color: #f08080;
+  color: #da2a2a;
 }
 .versao-titulo .criticidade-muito-alta {
-  color: #dc3545;
+  color: #f1021a;
+  width: 4rem;
+  white-space: normal;
 }
 
 /* ------------------------------------------------------------------ mobile */

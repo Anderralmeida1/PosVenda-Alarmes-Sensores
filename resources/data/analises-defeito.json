@@ -1,6 +1,6 @@
 {
   "produto": "Análises de Defeito",
-  "atualizadoEm": "27/11/2026",
+  "atualizadoEm": "30/11/2026",
   "casos": [
     {
       "caso": "06897829",
@@ -10,7 +10,7 @@
       "dataAbertura": "09/09/2026",
       "dataLimite": "18/12/2026",
       "resumo": [
-        "Não recebe notificação com bloqueio de envio de partição 0 ativo"
+        "O problema relatado indica que, se a central estiver com a função “Bloqueia envio da partição 0” habilitada, as notificações não são enviadas nem pela conexão Cloud nem pelo Receptor IP, o Guardian, tanto no Android quanto no iOS."
       ]
     },
     {
@@ -21,7 +21,7 @@
       "dataAbertura": "10/09/2026",
       "dataLimite": "19/12/2026",
       "resumo": [
-        "Não recebe notificação com bloqueio de envio de partição 0 ativo"
+        "O problema relatado indica que, se a central estiver com a função “Bloqueia envio da partição 0” habilitada, as notificações não são enviadas nem pela conexão Cloud nem pelo Receptor IP, o Guardian, tanto no Android quanto no iOS."
       ]
     },
     {
@@ -32,7 +32,7 @@
       "dataAbertura": "14/09/2026",
       "dataLimite": "23/12/2026",
       "resumo": [
-        "Não entrega evento de porta aberta para o Guardian com o sensor particionado"
+        "Detalhes no feed"
       ]
     },
     {
@@ -43,7 +43,7 @@
       "dataAbertura": "16/09/2026",
       "dataLimite": "25/12/2026",
       "resumo": [
-        "Não possui os campos de partição do teclado"
+        "No Changelog informa que a partir da versão 6.30 foi implementado as programações das partições dos 4 XATs. Porém no software não possui essa função"
       ]
     },
     {
@@ -54,7 +54,7 @@
       "dataAbertura": "16/09/2026",
       "dataLimite": "25/12/2026",
       "resumo": [
-        "Não possui os campos de partição do teclado"
+        "No Changelog informa que a partir da versão 6.30 foi implementado as programações das partições dos 4 XATs. Porém no software não possui essa função"
       ]
     },
     {
@@ -65,7 +65,7 @@
       "dataAbertura": "23/09/2026",
       "dataLimite": "01/01/2027",
       "resumo": [
-        "Utilizando IVA 8040 é possível configurar a zona como NA via teclado"
+        "A central permite configurar a zona como NA no teclado, com um sensor IVA 8040 AT cadastrado"
       ]
     },
     {
@@ -76,7 +76,7 @@
       "dataAbertura": "24/09/2026",
       "dataLimite": "02/01/2027",
       "resumo": [
-        "Utilizando IVA 8040 é possível configurar a zona como NA via teclado"
+        "A central permite configurar a zona como NA no teclado, com um sensor IVA 8040 AT cadastrado"
       ]
     },
     {
@@ -87,7 +87,7 @@
       "dataAbertura": "24/09/2026",
       "dataLimite": "02/01/2027",
       "resumo": [
-        "Utilizando IVA 8040 é possível configurar a zona como NA via teclado"
+        "A central permite configurar a zona como NA no teclado, com um sensor IVA 8040 AT cadastrado"
       ]
     },
     {
@@ -98,18 +98,7 @@
       "dataAbertura": "29/09/2026",
       "dataLimite": "07/01/2027",
       "resumo": [
-        "APP enviando bkp incorreto de dispositivos sem fio"
-      ]
-    },
-    {
-      "caso": "06964954",
-      "assunto": "AMT Remoto Mobile (Android) - APP bloqueando leitura dos controles remotos pelo Amt remoto desktop",
-      "linhaProduto": "Alarmes",
-      "criticidade": "Média",
-      "dataAbertura": "29/09/2026",
-      "dataLimite": "07/01/2027",
-      "resumo": [
-        "APP bloqueando leitura dos controles remotos pelo Amt remoto desktop"
+        "AMT remoto Mobile apresentando comportamento incorreto, alterando posições de memoria nas centrais AMT 2018 SMART e AMT 1000 SMART, destinada ao controle remoto Indevidamente."
       ]
     },
     {
@@ -118,20 +107,20 @@
       "linhaProduto": "Alarmes",
       "criticidade": "Média",
       "dataAbertura": "29/09/2026",
-      "dataLimite": "07/01/2026",
+      "dataLimite": "07/01/2027",
       "resumo": [
-        "APP enviando bkp incorreto de dispositivos sem fio"
+        "AMT remoto Mobile apresentando comportamento incorreto, alterando posições de memoria nas centrais AMT 2018 SMART e AMT 1000 SMART, destinada ao controle remoto Indevidamente."
       ]
     },
     {
       "caso": "06967043",
-      "assunto": "APP bloqueando leitura dos controles remotos pelo Amt remoto desktop",
+      "assunto": "AMT Remoto Mobile (IOS) - APP bloqueando leitura dos controles remotos pelo Amt remoto desktop",
       "linhaProduto": "Alarmes",
       "criticidade": "Média",
       "dataAbertura": "29/09/2026",
-      "dataLimite": "07/07/2027",
+      "dataLimite": "07/01/2027",
       "resumo": [
-        "APP bloqueando leitura dos controles remotos pelo Amt remoto desktop"
+        "App AMT remoto Mobile alterando registros indevidamente na memoria da central, fazendo com que controle remoto registrados não sejam exibidos pelo AMT remoto desktop."
       ]
     },
     {
@@ -142,7 +131,7 @@
       "dataAbertura": "01/10/2026",
       "dataLimite": "09/01/2027",
       "resumo": [
-        "Não permite atualizar linha SMART abaixo da versão 6.8 com o GPRS habilitado."
+        "Não permite atualizar via APP quando a central está abaixo da versão 6.8, e com conexão via ethernet e GPRS."
       ]
     },
     {
@@ -153,7 +142,7 @@
       "dataAbertura": "01/10/2026",
       "dataLimite": "09/01/2027",
       "resumo": [
-        "Não permite atualizar linha SMART abaixo da versão 6.8 com o GPRS habilitado."
+        "Não permite atualizar via APP quando a central está abaixo da versão 6.8, e com conexão via ethernet e GPRS."
       ]
     },
     {
@@ -164,7 +153,7 @@
       "dataAbertura": "01/10/2026",
       "dataLimite": "09/01/2027",
       "resumo": [
-        "Notificação não chega com horário correto utilizando fuso horário."
+        "Quando configurado fuso horário na central AMT 2018 E/EG 8.8, não recebe notificações com o horário do fuso horário escolhido."
       ]
     },
     {
@@ -175,7 +164,239 @@
       "dataAbertura": "01/10/2026",
       "dataLimite": "09/01/2027",
       "resumo": [
-        "Notificação não chega com horário correto utilizando fuso horário."
+        "Quando configurado fuso horário na central AMT 2018 E/EG 8.8, não recebe notificações com o horário do fuso horário escolhido."
+      ]
+    },
+    {
+      "caso": "07011697",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile iOS ativando/desativando indevidamente a Central ELC 6012 NET",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "14/10/2026",
+      "dataLimite": "22/01/2027",
+      "resumo": [
+        "No aplicativo, ao acessar a aba \"Online\" e pressionar o ícone de volume referente ao acionamento da sirene, a central é armada. O processo de desativação da central ocorre quando o ícone é pressionado novamente, desarmando a central de choque."
+      ]
+    },
+    {
+      "caso": "07032700",
+      "assunto": "Guardian Android + Alarmes - Guardian Android -  Não anula zona se uma das partições estiver Armada",
+      "linhaProduto": "Guardian",
+      "criticidade": "Média",
+      "dataAbertura": "20/10/2026",
+      "dataLimite": "28/01/2027",
+      "resumo": [
+        "Caso a partição A ou partição B estiver armada, ao tentar anular uma zona da partição que está desativada e após tentar ativar a central informa \"Não é possível realizar essa ação com a central de alarme ativada\""
+      ]
+    },
+    {
+      "caso": "07033190",
+      "assunto": "AMT Remoto Mobile (Android) - AMT Remoto Mobile Android - Não anula zona se uma das partições estiver Armada",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "20/10/2026",
+      "dataLimite": "28/01/2027",
+      "resumo": [
+        "Caso a partição A ou partição B estiver armada, ao tentar anular uma zona da partição que está desativada e após tentar ativar a central informa \"Não é possível realizar essa ação com a central de alarme ativada\""
+      ]
+    },
+    {
+      "caso": "07034039",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile IOS - Não anula zona se uma das partições estiver Armada",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "21/10/2026",
+      "dataLimite": "29/01/2027",
+      "resumo": [
+        "Caso a partição A ou partição B estiver armada, ao tentar anular uma zona da partição que está desativada e após tentar ativar a central informa \"Não é possível realizar essa ação com a central de alarme ativada\""
+      ]
+    },
+    {
+      "caso": "07051034",
+      "assunto": "ANM 24 NET - Central ANM 24 Net não possui o evento de ativação/desativação.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Baixa",
+      "dataAbertura": "26/10/2026",
+      "dataLimite": "24/04/2027",
+      "resumo": [
+        "Central não possui o evento de ativação/desativação via aplicativo."
+      ]
+    },
+    {
+      "caso": "07057365",
+      "assunto": "AMT 2018 E SMART - AMT 2018 E Smart - Não anula zona da partição A via teclado com Partição B ativa",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "28/10/2026",
+      "dataLimite": "05/02/2027",
+      "resumo": [
+        "Com a central de alarme particionada, caso a partição B esteja ativa não é possível anular a zona da partição A ."
+      ]
+    },
+    {
+      "caso": "07061763",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile IOS - Não possui no APP a opção de desabilitar evento de restauração de pânico de setor e emergência médica de setor",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "29/10/2026",
+      "dataLimite": "06/02/2027",
+      "resumo": [
+        "Na versão 6.70 da central, foi implementado o evento de restauração de pânico de setor e emergência médica de setor, porém, na aba de eventos habilitados no APP não há o respectivo evento para ser desabilitado."
+      ]
+    },
+    {
+      "caso": "07061838",
+      "assunto": "AMT Remoto Mobile (Android) - AMT Remoto Mobile Android - Não possui no APP a opção de desabilitar evento de restauração de pânico de setor e emergência médica de setor",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "29/10/2026",
+      "dataLimite": "06/02/2027",
+      "resumo": [
+        "Na versão 6.70 da central, foi implementado o evento de restauração de pânico de setor e emergência médica de setor, porém, na aba de eventos habilitados no APP não há o respectivo evento para ser desabilitado."
+      ]
+    },
+    {
+      "caso": "07071866",
+      "assunto": "AMT Remoto Mobile (Android) - AMT Remoto Mobile Android -  Falta de funções nas configurações via app linha 9000",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Alta",
+      "dataAbertura": "03/11/2026",
+      "dataLimite": "02/01/2027",
+      "resumo": [
+        "Aplicativo não possui funções que estão no AMT Remoto Desktop como sinalizadas no feed"
+      ]
+    },
+    {
+      "caso": "07072172",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile (IOS) -  Falta de funções nas configurações via app linha 9000",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Alta",
+      "dataAbertura": "03/11/2026",
+      "dataLimite": "02/01/2027",
+      "resumo": [
+        "Aplicativo não possui funções que estão no AMT Remoto Desktop como sinalizadas no feed"
+      ]
+    },
+    {
+      "caso": "07073506",
+      "assunto": "Guardian Android  +  Alarmes - Guardian Android  +  Alarmes - Lista de problema com indicação incorreta de falhas no expansor/sirene via AMT 9000",
+      "linhaProduto": "Guardian",
+      "criticidade": "Média",
+      "dataAbertura": "03/11/2026",
+      "dataLimite": "11/02/2027",
+      "resumo": [
+        "Ao clicar em \"Problemas detectados\" , está indicando incorretamente problemas de expansor de zonas , e a sirene somente não mostra o problema caso esteja instalado com resistor."
+      ]
+    },
+    {
+      "caso": "07076578",
+      "assunto": "Guardian Android + Alarmes - Guardian Android + Alarmes  - Erro ao informar falha de supervisão e não sincroniza as mensagens nas zonas sem fio linha 9000",
+      "linhaProduto": "Guardian",
+      "criticidade": "Média",
+      "dataAbertura": "04/11/2026",
+      "dataLimite": "12/02/2027",
+      "resumo": [
+        "Após renomear zonas sem fio, e sincronizar mensagens a indicação de zona não sincroniza o nome e mostra um numero de zona incorreto, e ao ocorrer uma falha de supervisão nas zonas sem fio , a indicação de problema na zona está incorreto"
+      ]
+    },
+    {
+      "caso": "07079518",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile IOS - Descrição incorreta do evento de PGM",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "04/11/2026",
+      "dataLimite": "12/02/2027",
+      "resumo": [
+        "Ao configurar o evento  de  PGM da central amt 4010 smart para que \"opere no modo Sirene \" de acordo com a partição desejada a descrição está incorreta"
+      ]
+    },
+    {
+      "caso": "07081208",
+      "assunto": "AMT 4010 SMART - AMT 4010 SMART - PGM´s  2 e 3 não operam no \"modo de sirene\" de acordo com a partição programada.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "05/11/2026",
+      "dataLimite": "13/02/2027",
+      "resumo": [
+        "Particione a central de alarme, programe as PGM´s para que operem no modo sirene de acordo com a partição, porém as Pgm´s 2 e 3 não são acionada no disparo da partição"
+      ]
+    },
+    {
+      "caso": "07099047",
+      "assunto": "AMT REMOTO DESKTOP - AMT Remoto Desktop - Erro na instalação do Postgree após a atualização do Windows",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "10/11/2026",
+      "dataLimite": "18/02/2027",
+      "resumo": [
+        "Ao instalar o software, o postgree não está sendo instalando ocorrendo a falha no banco de dados., tendo que ser instalado manualmente para corrigir o problema."
+      ]
+    },
+    {
+      "caso": "07099476",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile IOS - Não possui checkbox para habilitar função de usuários/ auto ativação",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "10/11/2026",
+      "dataLimite": "18/02/2027",
+      "resumo": [
+        "No aplicativo AMT Remoto Mobile (iOS), na tela de Temporizações > Autoativação por dia da semana, não fica intuitivo para o usuário que, além de definir o horário, é necessário marcar o checkbox para que a função seja efetivamente habilitada. Frequentemente os clientes configuram apenas o horário, acreditando que a programação já está ativa, o que gera dúvidas e chamadas de suporte quando a ação não é executada.",
+        "Esse comportamento não se restringe à tela de temporizações. A mesma dificuldade de usabilidade pode ser observada em outras áreas do aplicativo que utilizam a lógica de checkbox para habilitação de recursos, como na tela de Permissões de Usuários, onde muitas vezes o usuário não percebe que a seleção do item é obrigatória para efetivar a configuração desejada."
+      ]
+    },
+    {
+      "caso": "07123740",
+      "assunto": "AMT Remoto Mobile (IOS) - AMT Remoto Mobile (IOS) - Erro ao verificar o nível de sinal GPRS",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "17/11/2026",
+      "dataLimite": "25/02/2027",
+      "resumo": [
+        "Configure a conexão Gprs ao checar a conexão, mostra a conexão realizada, porém sem o nível de sinal que fica 0,00%"
+      ]
+    },
+    {
+      "caso": "07123631",
+      "assunto": "AMT Remoto Mobile (Android) - AMT Remoto Mobile (Android) - Erro ao verificar o nível de sinal GPRS",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "17/11/2026",
+      "dataLimite": "25/02/2027",
+      "resumo": [
+        "Configure a conexão  Gprs ao checar a conexão,  mostra a conexão realizada, porém sem o nível de sinal que fica 0,00%"
+      ]
+    },
+    {
+      "caso": "07123801",
+      "assunto": "AMT 2018 E SMART - Não respeita programação de autoativação e autodesativação configurada para feriados.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "17/11/2026",
+      "dataLimite": "25/02/2027",
+      "resumo": [
+        "Não prioriza a programação de ATV e DTV para feriados, executando os horários configurados para o dia da semana correspondente."
+      ]
+    },
+    {
+      "caso": "07136484",
+      "assunto": "AMT 1000 SMART - Não respeita programação de autoativação e autodesativação configurada para feriados.",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "23/11/2026",
+      "dataLimite": "03/03/2027",
+      "resumo": [
+        "Não prioriza a programação de ATV e DTV para feriados, executando os horários configurados para o dia da semana correspondente."
+      ]
+    },
+    {
+      "caso": "07156085",
+      "assunto": "AMT 9000 - Instabilidade na conexão ponto a ponto",
+      "linhaProduto": "Alarmes",
+      "criticidade": "Média",
+      "dataAbertura": "27/11/2026",
+      "dataLimite": "07/03/2027",
+      "resumo": [
+        "Ao realizar uma conexão ponto a ponto entre a central de alarme e o AMT Remoto Desktop, a conexão cai repetidamente junto a isso reinicia o teclado em várias ocasiões, dificultando o envio das configurações para a central ."
       ]
     }
   ]

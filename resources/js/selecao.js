@@ -26,7 +26,7 @@ $(function () {
 });
 
 /**
- * Preenche o seletor com o nome de cada modelo e o identificador do documento.
+ * Preenche o seletor, quando disponível, com o nome de cada modelo e o documento.
  * Modelos sem documentos não podem ser selecionados e são ignorados.
  * @param {Array<Object>} modelos Modelos lidos do catálogo.
  */
@@ -48,7 +48,7 @@ function montarSelect(modelos) {
   });
 }
 
-/** Ativa os eventos de seleção e envio do formulário de modelos. */
+/** Conecta os controles do formulário de modelos, quando disponíveis na página. */
 function bindForm() {
   // O botão só pode ser usado depois que um modelo for escolhido.
   $('#selectModelo').on('change', function () {
