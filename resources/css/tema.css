@@ -2,19 +2,19 @@
   color-scheme: light;
   --pv-page: #fff;
   --pv-surface: #fff;
-  --pv-surface-soft: #f8f9fa;
-  --pv-text: #333;
-  --pv-heading: #1f2d24;
-  --pv-muted: #6c757d;
-  --pv-border: #e5e5e5;
+  --pv-surface-soft: #EBEEEE;
+  --pv-text: #3e5055;
+  --pv-heading: #3e5055;
+  --pv-muted: #8b979f;
+  --pv-border: #d6dfe1;
   --pv-control: #fff;
-  --pv-control-border: #dce5df;
-  --pv-link: #05a534;
-  --pv-hover: #e6f9ec;
+  --pv-control-border: #8b979f;
+  --pv-link: #00a335;
+  --pv-hover: #EBEEEE;
   --pv-toolbar: rgba(255, 255, 255, 0.94);
   --pv-shadow: 0 0.2rem 0.8rem rgba(31, 45, 36, 0.16);
   --pv-navbar-shadow: 0 0 2rem 0 rgba(33, 37, 41, 0.1);
-  --pv-tool-page: #f5f7f6;
+  --pv-tool-page: #EBEEEE;
   --pv-logo-filter: none;
 }
 
@@ -188,8 +188,8 @@ body {
 }
 
 .filtro-linha-produto[aria-pressed="true"] {
-  border-color: #06a533;
-  background-color: #06a533;
+  border-color: #00a335;
+  background-color: #00a335;
   color: #fff;
 }
 
@@ -263,7 +263,7 @@ body.pagina-ferramenta textarea {
 body.pagina-ferramenta input:focus,
 body.pagina-ferramenta select:focus,
 body.pagina-ferramenta textarea:focus {
-  border-color: #06cb3f;
+  border-color: #00a335;
 }
 
 body.pagina-ferramenta a {
@@ -291,6 +291,16 @@ body.pagina-ferramenta th {
   border-color: #8f434b;
   background-color: #3a2024;
   color: #ffd9dd;
+}
+
+:root[data-theme="dark"] body.pagina-ferramenta .duplicate-warning {
+  border-color: #8d7127;
+  background-color: #383019;
+  color: #f4df9b;
+}
+
+:root[data-theme="dark"] body.pagina-ferramenta .row-duplicate {
+  color: #f4df9b;
 }
 
 :root[data-theme="dark"] body.pagina-ferramenta #status[data-type="success"],

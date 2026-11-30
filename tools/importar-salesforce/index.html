@@ -8,9 +8,9 @@
   <script src="../../resources/js/tema.js"></script>
   <style>
     :root {
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: #1f2d24;
-      background: #f5f7f6;
+      font-family: "SF Pro", "Roboto", "Arial", "Helvetica", sans-serif;
+      color: #3e5055;
+      background: #EBEEEE;
     }
     body {
       margin: 0;
@@ -21,8 +21,8 @@
       margin: 0 auto;
       padding: 2rem;
       background: #fff;
-      border: 1px solid #e1e6e3;
-      border-radius: 0.75rem;
+      border: 1px solid #d6dfe1;
+      border-radius: 3px;
       box-shadow: 0 0.5rem 1.5rem rgba(31, 45, 36, 0.08);
     }
     h1 {
@@ -31,7 +31,7 @@
     }
     .intro,
     .hint {
-      color: #58645c;
+      color: #8b979f;
       line-height: 1.5;
     }
     .field {
@@ -49,13 +49,13 @@
       box-sizing: border-box;
       min-height: 2.75rem;
       padding: 0.65rem 0.75rem;
-      border: 1px solid #bdc8c0;
-      border-radius: 0.4rem;
+      border: 1px solid #8b979f;
+      border-radius: 3px;
       font: inherit;
     }
     button {
       border: 0;
-      background: #06a533;
+      background: #00a335;
       color: #fff;
       font-weight: 700;
       cursor: pointer;
@@ -65,7 +65,7 @@
       opacity: 0.55;
     }
     a {
-      color: #087b2d;
+      color: #00863F;
     }
     .actions {
       display: flex;
@@ -79,7 +79,7 @@
       line-height: 1.4;
     }
     #status[data-type="success"] {
-      color: #087b2d;
+      color: #00863F;
     }
     #status[data-type="error"] {
       color: #b42318;
@@ -101,6 +101,19 @@
     .summary-warning[hidden] {
       display: none;
     }
+    .duplicate-warning {
+      margin: -0.5rem 0 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e6a700;
+      border-left: 4px solid #e6a700;
+      border-radius: 3px;
+      background: #fff8e1;
+      color: #594300;
+      font-weight: 700;
+    }
+    .duplicate-warning[hidden] {
+      display: none;
+    }
     .table-wrap {
       overflow-x: auto;
     }
@@ -112,15 +125,18 @@
     th,
     td {
       padding: 0.65rem;
-      border: 1px solid #e1e6e3;
+      border: 1px solid #d6dfe1;
       text-align: left;
       vertical-align: top;
     }
     th {
-      background: #f5f7f6;
+      background: #EBEEEE;
     }
     .row-error {
       color: #b42318;
+    }
+    .row-duplicate {
+      color: #875b15;
     }
     @media (max-width: 600px) {
       body {
@@ -148,7 +164,9 @@
     <h1>Importar CSV do Salesforce</h1>
     <p class="intro">
       Selecione o CSV e o arquivo JSON de destino. A prévia valida os dados antes de salvar.
-      Os casos existentes serão mantidos; se houver um número repetido, a importação inteira será recusada.
+      A importação substitui a lista de casos da categoria: casos ausentes no CSV serão removidos.
+      Depois, você pode cadastrar manualmente casos adicionais, se necessário.
+      Números repetidos serão sinalizados na prévia, mas não bloqueiam a importação.
     </p>
     <p><a href="/">Voltar ao cadastro de casos</a></p>
 
@@ -171,12 +189,13 @@
     </div>
     <div class="actions">
       <button id="preview-button" type="button">Analisar CSV</button>
-      <button id="import-button" type="button" disabled>Importar casos válidos</button>
+      <button id="import-button" type="button" disabled>Substituir casos pelo CSV</button>
     </div>
     <p id="status" role="status" aria-live="polite"></p>
     <p id="summary"></p>
     <p id="summary-warning" class="summary-warning" role="alert" hidden></p>
     <p id="subject-warning" class="summary-warning" role="alert" hidden></p>
+    <p id="duplicate-warning" class="duplicate-warning" role="alert" hidden></p>
     <div class="table-wrap">
       <table id="preview-table" hidden>
         <thead>
@@ -207,6 +226,7 @@
     const summary = document.getElementById('summary');
     const summaryWarning = document.getElementById('summary-warning');
     const subjectWarning = document.getElementById('subject-warning');
+    const duplicateWarning = document.getElementById('duplicate-warning');
     const previewTable = document.getElementById('preview-table');
     const previewRows = document.getElementById('preview-rows');
     let parsedCases = null;
@@ -426,11 +446,24 @@
     function showPreview(results) {
       previewRows.replaceChildren();
       let validCount = 0;
+      const caseCounts = new Map();
       results.forEach((result) => {
+        if (result.record) {
+          caseCounts.set(result.record.caso, (caseCounts.get(result.record.caso) || 0) + 1);
+        }
+      });
+      const duplicateCases = new Set(
+        [...caseCounts.entries()]
+          .filter(([, count]) => count > 1)
+          .map(([caseNumber]) => caseNumber)
+      );
+      results.forEach((result) => {
+        const duplicate = result.record && duplicateCases.has(result.record.caso);
         const cells = result.record
           ? [result.rowNumber, result.record.caso, result.record.assunto, result.record.linhaProduto,
             result.record.criticidade, result.record.dataAbertura, result.record.dataLimite,
-            result.record.resumo.join('; '), 'Pronto para importar']
+            result.record.resumo.join('; '),
+            duplicate ? 'Registro duplicado; será importado' : 'Pronto para importar']
           : [result.rowNumber, '', '', '', '', '', '', '', result.error];
         if (result.record) {
           validCount += 1;
@@ -438,6 +471,8 @@
         const row = document.createElement('tr');
         if (result.error) {
           row.className = 'row-error';
+        } else if (duplicate) {
+          row.className = 'row-duplicate';
         }
         cells.forEach((value) => {
           const cell = document.createElement('td');
@@ -451,6 +486,10 @@
       incompleteSummaryCount = results.filter((result) => result.resumoIncompleto).length;
       summary.textContent = `${validCount} linha(s) pronta(s); ${errorCount} com erro. ` +
         (errorCount ? 'Corrija o CSV antes de importar.' : 'Revise os dados antes de confirmar.');
+      duplicateWarning.hidden = duplicateCases.size === 0;
+      duplicateWarning.textContent = duplicateCases.size
+        ? `Registros de caso duplicados: ${[...duplicateCases].join(', ')}. Exclua um dos casos duplicados ou corrija o arquivo CSV. A importação continua permitida.`
+        : '';
       summaryWarning.hidden = incompleteSummaryCount === 0;
       summaryWarning.textContent = incompleteSummaryCount
         ? `Atenção: ${incompleteSummaryCount} caso(s) sem resumo. O resumo deverá ser atualizado depois.`
@@ -477,6 +516,8 @@
       summaryWarning.hidden = true;
       subjectWarning.textContent = '';
       subjectWarning.hidden = true;
+      duplicateWarning.textContent = '';
+      duplicateWarning.hidden = true;
       incompleteSummaryCount = 0;
       importButton.disabled = true;
       status.textContent = '';

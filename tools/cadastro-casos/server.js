@@ -204,7 +204,7 @@ function saveCase(input) {
   };
 }
 
-/** Valida e adiciona todos os registros de uma importação sem gravar parcialmente. */
+/** Valida o CSV completo e substitui a lista de casos sem gravar parcialmente. */
 function importCases(input) {
   if (!Object.hasOwn(CATEGORY_FILES, input.categoria)) {
     throw Object.assign(new Error('Selecione uma categoria válida.'), { status: 400 });
@@ -217,7 +217,6 @@ function importCases(input) {
   }
 
   const { fileName, filePath, data } = loadCategoryData(input.categoria);
-  const numeros = new Set(data.casos.map((item) => String(item.caso || '').trim()));
   const registros = input.casos.map((item, index) => {
     let result;
     try {
@@ -229,17 +228,10 @@ function importCases(input) {
       );
     }
 
-    if (numeros.has(result.caso)) {
-      throw Object.assign(
-        new Error(`Linha ${index + 2}: o caso ${result.caso} já existe ou está duplicado no CSV.`),
-        { status: 409 }
-      );
-    }
-    numeros.add(result.caso);
     return result;
   });
 
-  data.casos.push(...registros);
+  data.casos = registros;
   data.atualizadoEm = new Date().toLocaleDateString('pt-BR');
   writeJsonAtomically(filePath, data);
 

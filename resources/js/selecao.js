@@ -67,7 +67,7 @@ function bindForm() {
 }
 
 /**
- * Cria um cartão clicável para cada modelo que tenha pelo menos um documento.
+ * Cria cartões clicáveis para modelos e atalhos externos.
  * O link ocupa todo o cartão por meio da classe stretched-link do framework.
  * @param {Array<Object>} modelos Modelos que serão apresentados.
  */
@@ -102,4 +102,27 @@ function montarCartoes(modelos) {
       $('<div class="col">').append($card)
     );
   });
+
+  var $salesforceCard = $('<div class="card cartao-modelo h-100 position-relative">')
+    .css('cursor', 'pointer');
+  var $salesforceBody = $('<div class="card-body">').appendTo($salesforceCard);
+
+  $('<h5 class="card-title mb-0">')
+    .append(
+      $('<a>', {
+        href: 'https://intelbras.lightning.force.com/lightning/r/Dashboard/01ZSG000000TNkP2AW/view?queryScope=userFolders',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        class: 'stretched-link text-reset text-decoration-none',
+        text: 'Painel do Salesforce'
+      })
+    )
+    .appendTo($salesforceBody);
+  $('<small class="text-muted d-block mt-1">')
+    .text('É necessário possuir acesso à plataforma.')
+    .appendTo($salesforceBody);
+
+  $lista.append(
+    $('<div class="col">').append($salesforceCard)
+  );
 }

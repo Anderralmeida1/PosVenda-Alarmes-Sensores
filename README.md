@@ -65,8 +65,11 @@ as alterações no painel **Source Control** antes de fazer commit.
    `http://127.0.0.1:4179/importar-salesforce`.
 2. Selecione o JSON de destino e o CSV exportado do Salesforce.
 3. Analise a prévia; todas as linhas precisam estar válidas para habilitar a importação.
-   A importação não substitui registros existentes e é cancelada se um número de caso
-   já existir ou estiver repetido no CSV.
+   O CSV substitui a lista de casos da categoria: os registros ausentes no CSV são
+   removidos, e os presentes são atualizados conforme os dados importados. Depois da
+   importação, casos adicionais podem ser cadastrados manualmente. Números de caso
+   repetidos no CSV são sinalizados na prévia com uma orientação para remover um dos
+   registros ou corrigir o CSV, mas não bloqueiam a importação.
 
 Exporte como **Delimitado por vírgulas (.csv)** e escolha a codificação
 **UTF-8**. Os formatos `.xls` e `.xlsx` não são aceitos.
