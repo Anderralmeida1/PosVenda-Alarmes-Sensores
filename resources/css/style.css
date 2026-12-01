@@ -213,21 +213,47 @@ body {
 }
 .filtros-linha-produto {
   position: sticky;
-  top: 4.5rem;
-  z-index: 10;
+  top: 0;
+  z-index: 1021;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.5rem;
   width: fit-content;
-  margin: 1rem 0 1rem auto;
-  padding: 0.4rem;
+  margin: 1rem auto;
+  padding: 0.2rem 0.4rem;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 0.2rem 0.8rem rgba(31, 45, 36, 0.16);
 }
 .filtros-linha-produto[hidden] {
   display: none;
+}
+.filtros-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.toggle-filtros {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #495057;
+  cursor: pointer;
+}
+.toggle-filtros:hover {
+  background: #EBEEEE;
+  color: #00863F;
+}
+.toggle-filtros:focus-visible {
+  outline: 3px solid rgba(6, 203, 63, 0.3);
+  outline-offset: 2px;
 }
 .filtro-casos-select {
   min-height: 2.5rem;
@@ -296,11 +322,37 @@ body {
 }
 @media (max-width: 600px) {
   .filtros-linha-produto {
-    top: 4rem;
-    width: 100%;
-    max-width: 100%;
+    top: 0;
+    width: calc(100% - 5.5rem);
+    max-width: calc(100% - 5.5rem);
     box-sizing: border-box;
-    justify-content: flex-start;
+    margin-right: auto;
+    margin-left: auto;
+    justify-content: center;
+  }
+  .toggle-filtros {
+    display: inline-flex;
+  }
+  .filtros-controles {
+    display: none;
+  }
+  .filtros-abertos .filtros-controles {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: min(90vw, 22rem);
+    max-height: calc(100vh - 5rem);
+    padding: 0.5rem;
+    transform: translateX(-50%);
+    overflow-y: auto;
+    box-sizing: border-box;
+    border: 1px solid var(--pv-border);
+    border-radius: 3px;
+    background: var(--pv-surface);
+    box-shadow: var(--pv-shadow);
   }
   .filtro-casos-select {
     flex: 0 0 100%;

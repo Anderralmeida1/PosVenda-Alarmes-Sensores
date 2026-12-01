@@ -55,17 +55,26 @@ body {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--pv-border);
-  border-radius: 50%;
-  background: var(--pv-surface);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--pv-muted);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
+.navbar-bg .theme-toggle {
+  position: static;
+  z-index: auto;
+  top: auto;
+  right: auto;
+  width: 1.625rem;
+  height: 1.625rem;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
 .theme-toggle:hover {
-  border-color: var(--pv-control-border);
-  background: var(--pv-hover);
   color: var(--pv-link);
 }
 
@@ -175,6 +184,15 @@ body {
   border-color: var(--pv-control-border);
   background-color: var(--pv-control);
   color: var(--pv-text);
+}
+
+.toggle-filtros {
+  color: var(--pv-muted);
+}
+
+.toggle-filtros:hover {
+  background-color: var(--pv-hover);
+  color: var(--pv-link);
 }
 
 .filtro-linha-produto {

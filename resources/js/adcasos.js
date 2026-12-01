@@ -263,6 +263,14 @@ function bindFiltrosLinhaProduto() {
   if (!casosData) { return; }
 
   var $filtros = $('#filtrosLinhaProduto').prop('hidden', false);
+  $('#toggleFiltrosLinhaProduto').on('click', function () {
+    var abrir = $(this).attr('aria-expanded') !== 'true';
+    $(this)
+      .attr('aria-expanded', String(abrir))
+      .attr('aria-label', abrir ? 'Ocultar opções de filtro' : 'Mostrar opções de filtro');
+    $filtros.toggleClass('filtros-abertos', abrir);
+  });
+
   $filtros.on('click', 'button[data-linha-produto]', function () {
     var $button = $(this);
     $button.attr('aria-pressed', $button.attr('aria-pressed') !== 'true');
